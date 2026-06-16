@@ -1,0 +1,2390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Exeter Chiefs Academy Pathway — Elite Development Programme 2025</title>
+<style>
+:root {
+  --navy: #0A1628;
+  --navy-mid: #1E2D45;
+  --navy-light: #2A3F60;
+  --red: #E8172B;
+  --red-dark: #B01020;
+  --gold: #F5A623;
+  --gold-light: #F7C45A;
+  --cream: #F0EEE9;
+  --white: #FFFFFF;
+  --text-muted: #A0AABB;
+  --green: #2ECC71;
+  --green-dark: #27AE60;
+  --sidebar-w: 260px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;font-size:16px}
+body{
+  background:var(--navy);
+  color:var(--cream);
+  font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+  min-height:100vh;
+  display:flex;
+  overflow-x:hidden;
+}
+
+/* ---- SIDEBAR ---- */
+#sidebar{
+  width:var(--sidebar-w);
+  min-width:var(--sidebar-w);
+  background:var(--navy-mid);
+  height:100vh;
+  position:sticky;
+  top:0;
+  display:flex;
+  flex-direction:column;
+  overflow-y:auto;
+  border-right:1px solid var(--navy-light);
+  z-index:100;
+  transition:transform .3s;
+}
+.sidebar-logo{
+  padding:24px 20px 16px;
+  border-bottom:1px solid var(--navy-light);
+}
+.sidebar-logo .badge{
+  background:var(--red);
+  color:#fff;
+  font-size:9px;
+  font-weight:800;
+  letter-spacing:1.5px;
+  text-transform:uppercase;
+  padding:3px 8px;
+  border-radius:3px;
+  display:inline-block;
+  margin-bottom:8px;
+}
+.sidebar-logo h1{
+  font-size:15px;
+  font-weight:800;
+  color:var(--white);
+  line-height:1.2;
+  letter-spacing:-0.3px;
+}
+.sidebar-logo p{
+  font-size:11px;
+  color:var(--text-muted);
+  margin-top:4px;
+  letter-spacing:0.3px;
+}
+.sidebar-logo .athlete-chip{
+  margin-top:10px;
+  display:flex;
+  align-items:center;
+  gap:8px;
+  background:var(--navy-light);
+  border-radius:8px;
+  padding:8px 10px;
+}
+.athlete-avatar{
+  width:30px;height:30px;
+  background:linear-gradient(135deg,var(--red),var(--gold));
+  border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:12px;font-weight:800;color:#fff;
+  flex-shrink:0;
+}
+.athlete-info{font-size:11px;line-height:1.4}
+.athlete-info strong{color:var(--cream);display:block;font-size:12px}
+.athlete-info span{color:var(--text-muted)}
+
+nav.main-nav{padding:12px 0;flex:1}
+.nav-section-label{
+  font-size:9px;
+  font-weight:700;
+  letter-spacing:1.8px;
+  text-transform:uppercase;
+  color:var(--text-muted);
+  padding:10px 20px 4px;
+}
+.nav-item{
+  display:flex;align-items:center;gap:10px;
+  padding:10px 20px;
+  cursor:pointer;
+  transition:background .15s,color .15s;
+  border-left:3px solid transparent;
+  font-size:13px;
+  color:var(--text-muted);
+  user-select:none;
+}
+.nav-item:hover{background:var(--navy-light);color:var(--cream);border-left-color:var(--navy-light)}
+.nav-item.active{background:rgba(232,23,43,.12);color:var(--white);border-left-color:var(--red)}
+.nav-item .icon{width:16px;height:16px;opacity:.7;font-size:14px;flex-shrink:0}
+.nav-item.active .icon{opacity:1}
+
+.sidebar-footer{
+  padding:16px 20px;
+  border-top:1px solid var(--navy-light);
+  font-size:11px;
+  color:var(--text-muted);
+  line-height:1.6;
+}
+
+/* ---- MAIN ---- */
+#main{flex:1;overflow-y:auto;min-width:0}
+.hamburger{
+  display:none;
+  position:fixed;top:12px;left:12px;z-index:200;
+  background:var(--red);
+  border:none;cursor:pointer;
+  width:40px;height:40px;border-radius:8px;
+  flex-direction:column;align-items:center;justify-content:center;gap:5px;
+}
+.hamburger span{display:block;width:18px;height:2px;background:#fff;border-radius:2px}
+
+/* ---- PANEL ---- */
+.panel{display:none;padding:0 0 60px}
+.panel.active{display:block}
+
+/* ---- HERO ---- */
+.hero{
+  background:linear-gradient(135deg,var(--navy-mid) 0%,#0d1e36 60%,#1a0810 100%);
+  padding:48px 40px 40px;
+  position:relative;
+  overflow:hidden;
+  border-bottom:1px solid var(--navy-light);
+}
+.hero::before{
+  content:'';position:absolute;top:-60px;right:-60px;
+  width:300px;height:300px;
+  background:radial-gradient(circle,rgba(232,23,43,.15) 0%,transparent 70%);
+  border-radius:50%;
+}
+.hero-eyebrow{
+  font-size:10px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;
+  color:var(--gold);margin-bottom:12px;
+}
+.hero h2{font-size:clamp(24px,4vw,42px);font-weight:900;line-height:1.05;color:var(--white);letter-spacing:-1px;margin-bottom:12px}
+.hero h2 span{color:var(--red)}
+.hero p{font-size:15px;color:var(--text-muted);max-width:600px;line-height:1.6;margin-bottom:24px}
+.stat-strip{display:flex;gap:20px;flex-wrap:wrap}
+.stat-chip{
+  background:var(--navy-light);
+  border:1px solid rgba(245,166,35,.3);
+  border-radius:10px;padding:10px 16px;
+  text-align:center;min-width:80px;
+}
+.stat-chip .val{font-size:20px;font-weight:800;color:var(--gold);display:block}
+.stat-chip .lbl{font-size:10px;color:var(--text-muted);letter-spacing:.5px;display:block;margin-top:2px}
+
+/* ---- SECTION HEADERS ---- */
+.section-head{
+  padding:32px 40px 0;
+  margin-bottom:24px;
+}
+.section-head .eyebrow{
+  font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;
+  color:var(--red);margin-bottom:6px;
+}
+.section-head h3{
+  font-size:clamp(20px,3vw,30px);font-weight:900;color:var(--white);
+  letter-spacing:-0.5px;line-height:1.1;
+}
+.section-head p{font-size:14px;color:var(--text-muted);margin-top:8px;max-width:700px;line-height:1.6}
+
+/* ---- CONTENT ---- */
+.content-zone{padding:0 40px}
+
+/* ---- CARDS ---- */
+.card{
+  background:var(--navy-mid);
+  border:1px solid var(--navy-light);
+  border-radius:14px;padding:24px;
+  margin-bottom:20px;
+}
+.card-header{
+  display:flex;align-items:center;gap:12px;margin-bottom:16px;
+  padding-bottom:12px;border-bottom:1px solid var(--navy-light);
+}
+.card-icon{
+  width:36px;height:36px;border-radius:8px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:16px;flex-shrink:0;
+}
+.card-icon.red{background:rgba(232,23,43,.2)}
+.card-icon.gold{background:rgba(245,166,35,.2)}
+.card-icon.green{background:rgba(46,204,113,.2)}
+.card-icon.blue{background:rgba(52,152,219,.2)}
+.card h4{font-size:16px;font-weight:700;color:var(--white);letter-spacing:-0.2px}
+.card p{font-size:13.5px;color:var(--text-muted);line-height:1.65;margin-bottom:10px}
+.card p:last-child{margin-bottom:0}
+.card strong{color:var(--cream)}
+
+/* ---- TABLES ---- */
+.table-wrap{overflow-x:auto;margin-bottom:20px;border-radius:12px;border:1px solid var(--navy-light)}
+table{width:100%;border-collapse:collapse;font-size:13px}
+thead{background:var(--navy-light)}
+thead th{
+  padding:10px 14px;text-align:left;
+  font-size:10px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;
+  color:var(--text-muted);white-space:nowrap;
+}
+tbody tr{border-top:1px solid rgba(255,255,255,.05);transition:background .1s}
+tbody tr:hover{background:rgba(255,255,255,.03)}
+tbody td{padding:10px 14px;color:var(--cream);vertical-align:top;line-height:1.5}
+.badge-red{background:rgba(232,23,43,.2);color:#ff6b7a;font-size:10px;font-weight:700;padding:2px 8px;border-radius:20px;letter-spacing:.5px}
+.badge-gold{background:rgba(245,166,35,.2);color:var(--gold-light);font-size:10px;font-weight:700;padding:2px 8px;border-radius:20px;letter-spacing:.5px}
+.badge-green{background:rgba(46,204,113,.18);color:#5ded95;font-size:10px;font-weight:700;padding:2px 8px;border-radius:20px;letter-spacing:.5px}
+.badge-blue{background:rgba(52,152,219,.2);color:#7ecbf5;font-size:10px;font-weight:700;padding:2px 8px;border-radius:20px;letter-spacing:.5px}
+
+/* ---- WEEK SCHEDULE ---- */
+.week-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin-bottom:20px}
+.day-card{
+  background:var(--navy-mid);border:1px solid var(--navy-light);
+  border-radius:10px;padding:12px 10px;min-height:90px;
+}
+.day-card.active-day{border-color:var(--red);background:rgba(232,23,43,.08)}
+.day-card.rest-day{opacity:.6}
+.day-name{font-size:9px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--text-muted);margin-bottom:6px}
+.day-label{font-size:11px;font-weight:700;color:var(--white);margin-bottom:4px;line-height:1.3}
+.day-tag{font-size:10px;color:var(--text-muted);line-height:1.4}
+
+/* ---- CHECKLIST ---- */
+.checklist{list-style:none;margin-bottom:16px}
+.checklist li{
+  display:flex;align-items:flex-start;gap:10px;
+  padding:8px 0;border-bottom:1px solid rgba(255,255,255,.04);
+  font-size:13.5px;color:var(--cream);line-height:1.5;cursor:pointer;
+  user-select:none;
+}
+.checklist li:last-child{border-bottom:none}
+.checklist .check-box{
+  width:18px;height:18px;border:2px solid var(--navy-light);
+  border-radius:5px;flex-shrink:0;margin-top:1px;
+  display:flex;align-items:center;justify-content:center;
+  transition:all .15s;font-size:10px;color:#fff;
+}
+.checklist li.done .check-box{background:var(--green-dark);border-color:var(--green-dark)}
+.checklist li.done span{text-decoration:line-through;color:var(--text-muted)}
+
+/* ---- PROGRESS BARS ---- */
+.prog-row{margin-bottom:14px}
+.prog-label{display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;font-size:12px}
+.prog-label span{color:var(--cream);font-weight:600}
+.prog-label small{color:var(--text-muted)}
+.prog-track{height:8px;background:var(--navy-light);border-radius:4px;overflow:hidden}
+.prog-fill{height:100%;border-radius:4px;transition:width .5s ease;background:linear-gradient(90deg,var(--red),var(--gold))}
+
+/* ---- PHASE BANNER ---- */
+.phase-banner{
+  background:linear-gradient(90deg,var(--red-dark),var(--red));
+  border-radius:12px;padding:16px 20px;
+  display:flex;align-items:center;gap:16px;margin-bottom:20px;
+}
+.phase-num{
+  font-size:36px;font-weight:900;color:rgba(255,255,255,.2);
+  line-height:1;font-style:italic;min-width:50px;
+}
+.phase-info h4{font-size:16px;font-weight:800;color:#fff}
+.phase-info p{font-size:12px;color:rgba(255,255,255,.75);margin-top:3px}
+
+/* ---- EXERCISE BLOCK ---- */
+.ex-block{
+  background:var(--navy-light);border-radius:10px;
+  padding:14px 16px;margin-bottom:10px;
+  display:grid;grid-template-columns:1fr auto;gap:10px;align-items:start;
+}
+.ex-block h5{font-size:14px;font-weight:700;color:var(--white);margin-bottom:3px}
+.ex-block .why{font-size:12px;color:var(--text-muted);line-height:1.5}
+.ex-pills{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.pill{
+  font-size:10px;font-weight:700;padding:3px 8px;border-radius:20px;letter-spacing:.3px;
+}
+.pill.sets{background:rgba(232,23,43,.2);color:#ff8a94}
+.pill.reps{background:rgba(245,166,35,.2);color:var(--gold-light)}
+.pill.rest{background:rgba(52,152,219,.2);color:#7ecbf5}
+.pill.tempo{background:rgba(155,89,182,.2);color:#c39bd3}
+
+/* ---- MEAL CARD ---- */
+.meal-card{
+  background:var(--navy-mid);border:1px solid var(--navy-light);
+  border-radius:14px;padding:20px;margin-bottom:14px;
+}
+.meal-card h5{font-size:15px;font-weight:800;color:var(--white);margin-bottom:8px}
+.macro-strip{
+  display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px;
+}
+.macro-chip{
+  background:var(--navy-light);border-radius:8px;padding:6px 12px;
+  text-align:center;
+}
+.macro-chip .mv{font-size:15px;font-weight:800;color:var(--gold);display:block;line-height:1}
+.macro-chip .ml{font-size:10px;color:var(--text-muted);display:block;margin-top:2px;letter-spacing:.5px}
+.ingredient-list{list-style:none}
+.ingredient-list li{font-size:13px;color:var(--text-muted);padding:3px 0;padding-left:14px;position:relative}
+.ingredient-list li::before{content:'▸';position:absolute;left:0;color:var(--red);font-size:10px;top:4px}
+.steps-list{list-style:none;counter-reset:steps}
+.steps-list li{
+  counter-increment:steps;
+  font-size:13px;color:var(--cream);padding:5px 0 5px 28px;
+  position:relative;line-height:1.5;
+  border-bottom:1px solid rgba(255,255,255,.04);
+}
+.steps-list li:last-child{border-bottom:none}
+.steps-list li::before{
+  content:counter(steps);
+  position:absolute;left:0;top:5px;
+  width:18px;height:18px;border-radius:50%;
+  background:var(--red);color:#fff;
+  font-size:9px;font-weight:800;
+  display:flex;align-items:center;justify-content:center;
+}
+.collapsible-head{
+  display:flex;justify-content:space-between;align-items:center;
+  cursor:pointer;user-select:none;padding:4px 0;
+}
+.collapsible-head h5{font-size:15px;font-weight:800;color:var(--white)}
+.collapsible-arrow{
+  color:var(--text-muted);font-size:14px;transition:transform .2s;
+  font-style:normal;
+}
+.collapsible-content{display:none;padding-top:12px;border-top:1px solid var(--navy-light);margin-top:12px}
+.collapsible-content.open{display:block}
+
+/* ---- GRID LAYOUTS ---- */
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+
+/* ---- BENCHMARK CARD ---- */
+.bench-card{
+  background:var(--navy-mid);border:1px solid var(--navy-light);
+  border-radius:12px;padding:16px;text-align:center;
+}
+.bench-card .age{font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--text-muted);margin-bottom:6px}
+.bench-card .metric{font-size:24px;font-weight:900;color:var(--gold);line-height:1}
+.bench-card .desc{font-size:12px;color:var(--text-muted);margin-top:4px}
+
+/* ---- TIMER ---- */
+.timer-widget{
+  background:var(--navy-mid);border:1px solid var(--navy-light);
+  border-radius:14px;padding:24px;text-align:center;margin-bottom:20px;
+}
+.timer-display{
+  font-size:56px;font-weight:900;color:var(--white);
+  letter-spacing:-2px;font-variant-numeric:tabular-nums;
+  margin:12px 0;
+}
+.timer-display span{color:var(--red)}
+.timer-btn{
+  background:var(--red);color:#fff;border:none;cursor:pointer;
+  font-size:13px;font-weight:700;padding:10px 24px;border-radius:8px;
+  margin:4px;transition:background .15s;letter-spacing:.5px;
+}
+.timer-btn:hover{background:var(--red-dark)}
+.timer-btn.secondary{background:var(--navy-light)}
+.timer-label{font-size:12px;color:var(--text-muted);letter-spacing:.5px;text-transform:uppercase;margin-bottom:4px}
+
+/* ---- ALERT ---- */
+.alert{
+  border-radius:10px;padding:14px 18px;margin-bottom:16px;
+  display:flex;gap:12px;align-items:flex-start;font-size:13.5px;
+  line-height:1.55;
+}
+.alert.red{background:rgba(232,23,43,.12);border:1px solid rgba(232,23,43,.3);color:var(--cream)}
+.alert.gold{background:rgba(245,166,35,.12);border:1px solid rgba(245,166,35,.3);color:var(--cream)}
+.alert.green{background:rgba(46,204,113,.12);border:1px solid rgba(46,204,113,.3);color:var(--cream)}
+.alert .icon{font-size:16px;flex-shrink:0;margin-top:1px}
+
+/* ---- RESPONSIVE ---- */
+@media(max-width:900px){
+  #sidebar{position:fixed;left:0;top:0;height:100%;transform:translateX(-100%)}
+  #sidebar.open{transform:translateX(0)}
+  .hamburger{display:flex}
+  #main{margin-left:0}
+  .hero,.section-head,.content-zone{padding-left:20px;padding-right:20px}
+  .hero{padding-top:64px}
+  .grid-2,.grid-3,.grid-4{grid-template-columns:1fr}
+  .week-grid{grid-template-columns:repeat(4,1fr)}
+}
+@media(max-width:540px){
+  .week-grid{grid-template-columns:1fr 1fr}
+  .stat-strip{gap:12px}
+  .stat-chip{min-width:60px}
+}
+
+/* ---- UTILITY ---- */
+.mt-16{margin-top:16px}
+.mt-24{margin-top:24px}
+.mb-8{margin-bottom:8px}
+.tag{display:inline-block;font-size:10px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;padding:3px 10px;border-radius:20px;margin-right:6px;margin-bottom:4px}
+.tag.red{background:rgba(232,23,43,.2);color:#ff8a94}
+.tag.gold{background:rgba(245,166,35,.2);color:var(--gold-light)}
+.tag.green{background:rgba(46,204,113,.18);color:#5ded95}
+.divider{height:1px;background:var(--navy-light);margin:24px 0}
+.note{font-size:12px;color:var(--text-muted);font-style:italic;line-height:1.5;margin-bottom:12px}
+h4.sub{font-size:14px;font-weight:700;color:var(--white);margin-bottom:10px;margin-top:16px}
+h4.sub:first-child{margin-top:0}
+.highlight{color:var(--gold);font-weight:700}
+.red-text{color:var(--red);font-weight:700}
+</style>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<aside id="sidebar">
+  <div class="sidebar-logo">
+    <div class="badge">Elite Programme</div>
+    <h1>Exeter Chiefs<br>Academy Pathway</h1>
+    <p>Summer Development 2025</p>
+    <div class="athlete-chip">
+      <div class="athlete-avatar">EC</div>
+      <div class="athlete-info">
+        <strong>Athlete Profile</strong>
+        <span>Age 15 · 80kg · 13/Wing</span>
+      </div>
+    </div>
+  </div>
+  <nav class="main-nav">
+    <div class="nav-section-label">Overview</div>
+    <div class="nav-item active" onclick="showPanel('home')"><span class="icon">🏠</span>Dashboard</div>
+    <div class="nav-item" onclick="showPanel('overview')"><span class="icon">📋</span>Programme Overview</div>
+    <div class="nav-item" onclick="showPanel('weekly')"><span class="icon">📅</span>Weekly Structure</div>
+
+    <div class="nav-section-label">Training</div>
+    <div class="nav-item" onclick="showPanel('gym')"><span class="icon">💪</span>Gym Programme</div>
+    <div class="nav-item" onclick="showPanel('sprint')"><span class="icon">⚡</span>Sprint Session</div>
+    <div class="nav-item" onclick="showPanel('plyo')"><span class="icon">🦘</span>Plyometrics</div>
+    <div class="nav-item" onclick="showPanel('conditioning')"><span class="icon">🏃</span>Conditioning</div>
+    <div class="nav-item" onclick="showPanel('rugby')"><span class="icon">🏉</span>Rugby Field Session</div>
+    <div class="nav-item" onclick="showPanel('core')"><span class="icon">🔥</span>Core & Abs</div>
+
+    <div class="nav-section-label">Wellbeing</div>
+    <div class="nav-item" onclick="showPanel('stretch')"><span class="icon">🧘</span>Morning Stretches</div>
+    <div class="nav-item" onclick="showPanel('evening')"><span class="icon">🌙</span>Evening Stretches</div>
+    <div class="nav-item" onclick="showPanel('mobility')"><span class="icon">🔄</span>Mobility & Recovery</div>
+    <div class="nav-item" onclick="showPanel('nutrition')"><span class="icon">🥗</span>Nutrition System</div>
+    <div class="nav-item" onclick="showPanel('meals')"><span class="icon">🍽</span>Meal Plans</div>
+
+    <div class="nav-section-label">Academy</div>
+    <div class="nav-item" onclick="showPanel('academy')"><span class="icon">🎯</span>Academy Pathway</div>
+    <div class="nav-item" onclick="showPanel('testing')"><span class="icon">📊</span>Testing & Tracking</div>
+    <div class="nav-item" onclick="showPanel('timer')"><span class="icon">⏱</span>Rest Timer</div>
+  </nav>
+  <div class="sidebar-footer">
+    Built for Topsham RFC Colts<br>& Exeter School 1st XV<br>Season 2025–26
+  </div>
+</aside>
+
+<!-- HAMBURGER -->
+<button class="hamburger" onclick="toggleSidebar()" aria-label="Menu">
+  <span></span><span></span><span></span>
+</button>
+
+<!-- MAIN -->
+<main id="main">
+
+<!-- ==================== HOME ==================== -->
+<div id="panel-home" class="panel active">
+  <div class="hero">
+    <div class="hero-eyebrow">Exeter Chiefs Academy Development</div>
+    <h2>Your Journey to<br><span>Professional Rugby</span></h2>
+    <p>12-week elite summer programme — rugby-bodybuilding hybrid designed specifically for an Outside Centre/Wing targeting the Exeter Chiefs U17 Academy pathway.</p>
+    <div class="stat-strip">
+      <div class="stat-chip"><span class="val">12</span><span class="lbl">Weeks</span></div>
+      <div class="stat-chip"><span class="val">5</span><span class="lbl">Gym Days</span></div>
+      <div class="stat-chip"><span class="val">80kg</span><span class="lbl">Start Weight</span></div>
+      <div class="stat-chip"><span class="val">87kg</span><span class="lbl">Target</span></div>
+      <div class="stat-chip"><span class="val">3500</span><span class="lbl">Daily kcal</span></div>
+      <div class="stat-chip"><span class="val">240g</span><span class="lbl">Protein/day</span></div>
+    </div>
+  </div>
+
+  <div class="section-head"><div class="eyebrow">Programme Status</div><h3>Weekly Progress Tracker</h3></div>
+  <div class="content-zone">
+    <div class="card">
+      <div class="prog-row"><div class="prog-label"><span>Overall Programme</span><small>Week 1 of 12</small></div><div class="prog-track"><div class="prog-fill" style="width:8%"></div></div></div>
+      <div class="prog-row"><div class="prog-label"><span>Phase 1 — Foundation</span><small>Weeks 1–4</small></div><div class="prog-track"><div class="prog-fill" style="width:8%"></div></div></div>
+      <div class="prog-row"><div class="prog-label"><span>Strength Targets</span><small>Ongoing</small></div><div class="prog-track"><div class="prog-fill" style="width:20%"></div></div></div>
+      <div class="prog-row"><div class="prog-label"><span>Body Weight Goal (80→87kg)</span><small>0kg gained</small></div><div class="prog-track"><div class="prog-fill" style="width:5%"></div></div></div>
+    </div>
+
+    <div class="alert gold"><span class="icon">⚡</span><div><strong>Priority Focus This Week:</strong> Establish training habits, nail nutrition targets, begin Phase 1 gym programme. Your morning stretch and evening recovery routines set the foundation. Don't skip them.</div></div>
+
+    <div class="grid-3">
+      <div class="card" style="cursor:pointer" onclick="showPanel('gym')">
+        <div class="card-header">
+          <div class="card-icon red">💪</div>
+          <div><h4>Today's Gym</h4></div>
+        </div>
+        <p>Push Day — Chest, Shoulders & Triceps. 5 exercises, ~90 min. Tap to view full session.</p>
+      </div>
+      <div class="card" style="cursor:pointer" onclick="showPanel('nutrition')">
+        <div class="card-header">
+          <div class="card-icon gold">🥗</div>
+          <div><h4>Nutrition Target</h4></div>
+        </div>
+        <p>3,500 kcal · 240g protein · 400g carbs · 110g fat. Minimum 3L water.</p>
+      </div>
+      <div class="card" style="cursor:pointer" onclick="showPanel('stretch')">
+        <div class="card-header">
+          <div class="card-icon green">🧘</div>
+          <div><h4>Morning Stretch</h4></div>
+        </div>
+        <p>12-minute full-body activation. Complete before breakfast every day.</p>
+      </div>
+    </div>
+
+    <h4 class="sub mt-24">Daily Checklist</h4>
+    <ul class="checklist" id="daily-check">
+      <li onclick="toggleCheck(this)"><div class="check-box">✓</div><span>Complete morning stretch routine (12 min)</span></li>
+      <li onclick="toggleCheck(this)"><div class="check-box">✓</div><span>Hit 3,500 kcal target — log meals</span></li>
+      <li onclick="toggleCheck(this)"><div class="check-box">✓</div><span>Consume 240g protein minimum</span></li>
+      <li onclick="toggleCheck(this)"><div class="check-box">✓</div><span>Drink minimum 3 litres of water</span></li>
+      <li onclick="toggleCheck(this)"><div class="check-box">✓</div><span>Complete scheduled training session</span></li>
+      <li onclick="toggleCheck(this)"><div class="check-box">✓</div><span>Complete evening stretch routine (15 min)</span></li>
+      <li onclick="toggleCheck(this)"><div class="check-box">✓</div><span>Sleep 9–10 hours minimum</span></li>
+      <li onclick="toggleCheck(this)"><div class="check-box">✓</div><span>Foam roll / recovery work done</span></li>
+    </ul>
+  </div>
+</div>
+
+<!-- ==================== OVERVIEW ==================== -->
+<div id="panel-overview" class="panel">
+  <div class="hero">
+    <div class="hero-eyebrow">12-Week Plan</div>
+    <h2>Programme<br><span>Overview</span></h2>
+    <p>Three four-week phases with progressive overload, deload weeks, and rugby-specific periodisation designed around your September season start.</p>
+  </div>
+  <div class="section-head"><div class="eyebrow">Phases</div><h3>Programme Architecture</h3></div>
+  <div class="content-zone">
+    <div class="phase-banner">
+      <div class="phase-num">01</div>
+      <div class="phase-info">
+        <h4>Foundation & Hypertrophy — Weeks 1–4</h4>
+        <p>Establish movement patterns · Build muscle base · Accumulate training volume · Set nutrition habits · +1–2kg bodyweight</p>
+      </div>
+    </div>
+    <div class="phase-banner" style="background:linear-gradient(90deg,#1a3a6e,#2456a4)">
+      <div class="phase-num">02</div>
+      <div class="phase-info">
+        <h4>Strength & Power — Weeks 5–8</h4>
+        <p>Increase loads · Introduce heavier compound work · Add power plyometrics · Sprint programme intensifies · +2–3kg bodyweight</p>
+      </div>
+    </div>
+    <div class="phase-banner" style="background:linear-gradient(90deg,#1a5c2a,#27ae60)">
+      <div class="phase-num">03</div>
+      <div class="phase-info">
+        <h4>Peak & Performance — Weeks 9–12</h4>
+        <p>Maximum strength expression · Explosive power peak · Reduce volume · Optimise speed · Arrive at season in best shape ever · +2kg bodyweight</p>
+      </div>
+    </div>
+
+    <div class="card mt-16">
+      <div class="card-header"><div class="card-icon gold">🎯</div><h4>Bodyweight Targets</h4></div>
+      <div class="table-wrap" style="margin-bottom:0">
+        <table>
+          <thead><tr><th>Month</th><th>Target Weight</th><th>Monthly Gain</th><th>Focus</th></tr></thead>
+          <tbody>
+            <tr><td>June (Start)</td><td class="highlight">80kg</td><td>—</td><td>Establish programme</td></tr>
+            <tr><td>End of Month 1</td><td class="highlight">81.5–82kg</td><td>+1.5–2kg</td><td>Foundation hypertrophy</td></tr>
+            <tr><td>End of Month 2</td><td class="highlight">83.5–85kg</td><td>+2–2.5kg</td><td>Strength & power phase</td></tr>
+            <tr><td>End of Month 3 (Sept)</td><td class="highlight">86–87kg</td><td>+1.5–2kg</td><td>Peak performance, retain speed</td></div></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="alert green"><span class="icon">✅</span><div><strong>Why 6–7kg total gain is realistic:</strong> At 15, you have high anabolic potential. With a 3,500 kcal surplus, consistent training and 240g protein daily, gaining 0.5–0.75kg per week of lean mass whilst simultaneously training for speed is achievable. You won't sacrifice pace if you follow the sprint work throughout.</div></div>
+
+    <div class="card">
+      <div class="card-header"><div class="card-icon red">⚠️</div><h4>Deload Protocol</h4></div>
+      <p><strong>Weeks 4, 8, and 11</strong> are deload weeks. Reduce weights to 60% of working sets. Reduce total sets by 40%. Keep sessions short (45–60 min). This is NOT optional — deloads prevent overuse injuries and drive long-term gains.</p>
+      <p><strong>During deload:</strong> Maintain protein intake. Increase sleep. Focus on mobility. Keep sprint sessions but drop intensity to 80%.</p>
+    </div>
+
+    <h4 class="sub mt-24">5-Day Split Structure</h4>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Day</th><th>Session Type</th><th>Primary Focus</th><th>Duration</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Monday</strong></td><td><span class="badge-red">Push</span></td><td>Chest, Shoulders, Triceps</td><td>75–90 min</td></tr>
+          <tr><td><strong>Tuesday</strong></td><td><span class="badge-blue">Legs A</span></td><td>Squat, Quad Dominant + Sprint Work</td><td>90–105 min</td></tr>
+          <tr><td><strong>Wednesday</strong></td><td><span class="badge-green">Pull</span></td><td>Back, Biceps, Rear Delts</td><td>75–90 min</td></tr>
+          <tr><td><strong>Thursday</strong></td><td><span class="badge-blue">Legs B</span></td><td>Hip Hinge, Glute/Hamstring + Plyo</td><td>90–105 min</td></tr>
+          <tr><td><strong>Friday</strong></td><td><span class="badge-gold">Athletic</span></td><td>Full Body Power + Core + Rugby Fitness</td><td>90–120 min</td></tr>
+          <tr><td><strong>Saturday</strong></td><td><span class="badge-green">Field Session</span></td><td>Rugby Skills + Sprint/Agility</td><td>60–90 min</td></tr>
+          <tr><td><strong>Sunday</strong></td><td><span class="badge-red">Rest</span></td><td>Active Recovery / Mobility Only</td><td>20–30 min</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== WEEKLY ==================== -->
+<div id="panel-weekly" class="panel">
+  <div class="hero">
+    <div class="hero-eyebrow">Daily Schedule</div>
+    <h2>Weekly<br><span>Structure</span></h2>
+    <p>Your complete daily blueprint — from morning stretch to evening recovery. Every session is timed and purposeful.</p>
+  </div>
+  <div class="section-head"><div class="eyebrow">This Week</div><h3>7-Day Schedule</h3></div>
+  <div class="content-zone">
+    <div class="week-grid">
+      <div class="day-card active-day"><div class="day-name">Mon</div><div class="day-label">Push Day</div><div class="day-tag">Chest · Shoulders · Triceps</div></div>
+      <div class="day-card active-day"><div class="day-name">Tue</div><div class="day-label">Legs A</div><div class="day-tag">Squat + Sprint</div></div>
+      <div class="day-card active-day"><div class="day-name">Wed</div><div class="day-label">Pull Day</div><div class="day-tag">Back · Biceps · Rear Delts</div></div>
+      <div class="day-card active-day"><div class="day-name">Thu</div><div class="day-label">Legs B</div><div class="day-tag">Hinge + Plyos</div></div>
+      <div class="day-card active-day"><div class="day-name">Fri</div><div class="day-label">Athletic Day</div><div class="day-tag">Power + Core</div></div>
+      <div class="day-card active-day"><div class="day-name">Sat</div><div class="day-label">Field Session</div><div class="day-tag">Rugby + Agility</div></div>
+      <div class="day-card rest-day"><div class="day-name">Sun</div><div class="day-label">Rest</div><div class="day-tag">Recovery Only</div></div>
+    </div>
+
+    <div class="card">
+      <div class="card-header"><div class="card-icon red">📅</div><h4>Monday — Push Day</h4></div>
+      <div class="table-wrap" style="margin-bottom:0">
+        <table>
+          <thead><tr><th>Time</th><th>Activity</th><th>Duration</th></tr></thead>
+          <tbody>
+            <tr><td>07:00</td><td>Morning Stretch Routine</td><td>12 min</td></tr>
+            <tr><td>07:30</td><td>Breakfast (Meal 1) — High carb, high protein</td><td>—</td></tr>
+            <tr><td>09:30</td><td><strong>GYM — Push Day</strong> (Chest, Shoulders, Triceps)</td><td>90 min</td></tr>
+            <tr><td>11:30</td><td>Post-workout shake + lunch</td><td>—</td></tr>
+            <tr><td>13:00</td><td>Recovery walk / light activity</td><td>20 min</td></tr>
+            <tr><td>19:00</td><td>Evening Stretch Routine + foam roll</td><td>15 min</td></tr>
+            <tr><td>21:30</td><td>Final protein meal / casein</td><td>—</td></tr>
+            <tr><td>22:00</td><td>Sleep — aim for 9 hours</td><td>—</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header"><div class="card-icon blue">📅</div><h4>Tuesday — Legs A + Sprint Work</h4></div>
+      <div class="table-wrap" style="margin-bottom:0">
+        <table>
+          <thead><tr><th>Time</th><th>Activity</th><th>Duration</th></tr></thead>
+          <tbody>
+            <tr><td>07:00</td><td>Morning Stretch Routine</td><td>12 min</td></tr>
+            <tr><td>07:30</td><td>Breakfast — Extra carbs (pasta, oats)</td><td>—</td></tr>
+            <tr><td>09:30</td><td><strong>GYM — Legs A</strong> (Squat dominant)</td><td>75 min</td></tr>
+            <tr><td>11:15</td><td>Post-workout shake + snack</td><td>—</td></tr>
+            <tr><td>14:00</td><td><strong>TRACK/GRASS — Sprint Session</strong></td><td>45 min</td></tr>
+            <tr><td>15:00</td><td>Lunch — High protein, high carb</td><td>—</td></tr>
+            <tr><td>19:00</td><td>Evening Stretch + ice bath / contrast shower</td><td>20 min</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header"><div class="card-icon gold">📅</div><h4>Saturday — Rugby Field Session</h4></div>
+      <div class="table-wrap" style="margin-bottom:0">
+        <table>
+          <thead><tr><th>Time</th><th>Activity</th><th>Duration</th></tr></thead>
+          <tbody>
+            <tr><td>08:30</td><td>Morning Stretch Routine</td><td>12 min</td></tr>
+            <tr><td>09:00</td><td>Breakfast — Big carb meal</td><td>—</td></tr>
+            <tr><td>10:30</td><td><strong>FIELD — Rugby Skills + Agility + Conditioning</strong></td><td>75–90 min</td></tr>
+            <tr><td>12:00</td><td>Post-session nutrition — shake + meal</td><td>—</td></tr>
+            <tr><td>14:00</td><td>Rest, foam roll, light walk</td><td>—</td></tr>
+            <tr><td>19:00</td><td>Evening Stretch — extended recovery session</td><td>20 min</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== GYM ==================== -->
+<div id="panel-gym" class="panel">
+  <div class="hero">
+    <div class="hero-eyebrow">5-Day Split</div>
+    <h2>Gym<br><span>Programme</span></h2>
+    <p>Rugby-bodybuilding hybrid. Push / Legs A / Pull / Legs B / Athletic. Two leg days, maximum volume, maximum gains.</p>
+  </div>
+  <div class="section-head"><div class="eyebrow">Phase 1 — Weeks 1–4</div><h3>Push Day — Monday</h3><p>Chest, Shoulders, Triceps. Tempo notation: 3-0-1-0 = 3 sec down, 0 pause, 1 sec up, 0 pause.</p></div>
+  <div class="content-zone">
+    <div class="alert gold"><span class="icon">🔥</span><div><strong>Warm-Up Protocol (Every Session):</strong> 5 min row/bike · 10 shoulder circles each direction · 10 band pull-aparts · 10 face pulls · 15 bodyweight squats · 2 activation sets at 50% of working weight.</div></div>
+
+    <div class="ex-block">
+      <div>
+        <h5>1. Barbell Bench Press</h5>
+        <div class="why">Primary chest mass builder. Develops the pressing power needed for carrying, hand-offs and contact situations.</div>
+        <div class="ex-pills">
+          <span class="pill sets">4 Sets</span><span class="pill reps">6–8 Reps</span><span class="pill rest">3 min rest</span><span class="pill tempo">3-1-1-0</span>
+        </div>
+      </div>
+      <div class="badge-red" style="align-self:start;white-space:nowrap">Primary</div>
+    </div>
+    <div class="ex-block">
+      <div>
+        <h5>2. Incline Dumbbell Press</h5>
+        <div class="why">Upper chest development. Pairs with bench for complete chest coverage. Improves shoulder-width appearance.</div>
+        <div class="ex-pills">
+          <span class="pill sets">4 Sets</span><span class="pill reps">8–12 Reps</span><span class="pill rest">2 min rest</span><span class="pill tempo">3-0-1-0</span>
+        </div>
+      </div>
+      <div class="badge-gold" style="align-self:start;white-space:nowrap">Hypertrophy</div>
+    </div>
+    <div class="ex-block">
+      <div>
+        <h5>3. Seated Dumbbell Shoulder Press</h5>
+        <div class="why">Boulder shoulder development. Critical for rugby — powerful shoulders help in contact, lineout lifting, and carrying through tackles.</div>
+        <div class="ex-pills">
+          <span class="pill sets">4 Sets</span><span class="pill reps">8–10 Reps</span><span class="pill rest">2 min rest</span><span class="pill tempo">3-0-1-0</span>
+        </div>
+      </div>
+    </div>
+    <div class="ex-block">
+      <div>
+        <h5>4. Lateral Raises (superset with rear delt flies)</h5>
+        <div class="why">Lateral head of deltoid for width. Rear delt flies for shoulder health and injury prevention — critical for a 15-year-old growing athlete.</div>
+        <div class="ex-pills">
+          <span class="pill sets">3 Sets</span><span class="pill reps">15–20 Reps each</span><span class="pill rest">90 sec rest</span><span class="pill tempo">2-0-1-2</span>
+        </div>
+      </div>
+    </div>
+    <div class="ex-block">
+      <div>
+        <h5>5. Cable Crossovers (chest) + Pec Deck</h5>
+        <div class="why">Isolation work for chest. Constant tension through full ROM promotes hypertrophy and muscle fullness.</div>
+        <div class="ex-pills">
+          <span class="pill sets">3 Sets</span><span class="pill reps">12–15 Reps</span><span class="pill rest">90 sec rest</span><span class="pill tempo">2-1-1-1</span>
+        </div>
+      </div>
+    </div>
+    <div class="ex-block">
+      <div>
+        <h5>6. Tricep Dips (weighted) + Skull Crushers</h5>
+        <div class="why">Triceps make up 2/3 of arm size. Dips build mass; skull crushers target long head for thickness.</div>
+        <div class="ex-pills">
+          <span class="pill sets">3 Sets each</span><span class="pill reps">8–12 / 10–15 Reps</span><span class="pill rest">90 sec</span>
+        </div>
+      </div>
+    </div>
+    <div class="ex-block">
+      <div>
+        <h5>7. Face Pulls (Cable) — Finisher</h5>
+        <div class="why">Rotator cuff and rear delt health. Non-negotiable for longevity. Do these every push session.</div>
+        <div class="ex-pills">
+          <span class="pill sets">3 Sets</span><span class="pill reps">20 Reps</span><span class="pill rest">60 sec</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+    <div class="section-head" style="padding-left:0;padding-right:0"><div class="eyebrow">Tuesday</div><h3>Legs A — Squat Dominant</h3></div>
+    <div class="ex-block">
+      <div><h5>1. Back Squat</h5><div class="why">King of lower body. Quad, glute, and hamstring mass. Your top-end sprint speed and tackle-breaking power comes from squat strength.</div><div class="ex-pills"><span class="pill sets">5 Sets</span><span class="pill reps">5–6 Reps (heavy)</span><span class="pill rest">3–4 min</span><span class="pill tempo">3-1-1-0</span></div></div>
+    </div>
+    <div class="ex-block">
+      <div><h5>2. Hack Squat / Leg Press</h5><div class="why">Allows greater quad overload without spinal loading. Builds quad sweep — athletic legs are a visual marker of a serious rugby player.</div><div class="ex-pills"><span class="pill sets">4 Sets</span><span class="pill reps">10–12 Reps</span><span class="pill rest">2 min</span><span class="pill tempo">3-0-1-0</span></div></div>
+    </div>
+    <div class="ex-block">
+      <div><h5>3. Bulgarian Split Squat</h5><div class="why">Single-leg strength is rugby-critical. All change of direction happens on one leg. Improves knee stability and reduces injury risk.</div><div class="ex-pills"><span class="pill sets">3 Sets each leg</span><span class="pill reps">8–10 Reps</span><span class="pill rest">2 min</span></div></div>
+    </div>
+    <div class="ex-block">
+      <div><h5>4. Leg Extension + Walking Lunges</h5><div class="why">Leg extensions isolate VMO (quad near knee) — vital for knee health. Lunges train functional movement patterns used in rugby running mechanics.</div><div class="ex-pills"><span class="pill sets">3 Sets</span><span class="pill reps">15 / 20m lunges</span><span class="pill rest">90 sec</span></div></div>
+    </div>
+    <div class="ex-block">
+      <div><h5>5. Standing Calf Raises (heavy)</h5><div class="why">Calves drive sprint propulsion. Powerful calves = faster acceleration. Often neglected but crucial for a wing/centre.</div><div class="ex-pills"><span class="pill sets">4 Sets</span><span class="pill reps">12–15 Reps</span><span class="pill rest">90 sec</span></div></div>
+    </div>
+
+    <div class="divider"></div>
+    <div class="section-head" style="padding-left:0;padding-right:0"><div class="eyebrow">Wednesday</div><h3>Pull Day — Back & Biceps</h3></div>
+    <div class="ex-block">
+      <div><h5>1. Weighted Pull-Ups / Lat Pulldown</h5><div class="why">Lat width. V-taper physique. Also critical for tackle technique — pulling opponents and body positioning in contact.</div><div class="ex-pills"><span class="pill sets">4 Sets</span><span class="pill reps">6–8 (weighted) / 10–12 (pulldown)</span><span class="pill rest">3 min</span></div></div>
+    </div>
+    <div class="ex-block">
+      <div><h5>2. Barbell Bent-Over Row</h5><div class="why">Upper back thickness. Trap development. Critical for posture, scrum engagement, and contact strength.</div><div class="ex-pills"><span class="pill sets">4 Sets</span><span class="pill reps">6–8 Reps (heavy)</span><span class="pill rest">3 min</span><span class="pill tempo">2-1-1-0</span></div></div>
+    </div>
+    <div class="ex-block">
+      <div><h5>3. Seated Cable Row (wide + narrow grip)</h5><div class="why">Mid-back and rhomboid development. Posture in rugby — standing tall under pressure. Two grip variations for full muscle recruitment.</div><div class="ex-pills"><span class="pill sets">3 Sets each grip</span><span class="pill reps">10–12 Reps</span><span class="pill rest">90 sec</span></div></div>
+    </div>
+    <div class="ex-block">
+      <div><h5>4. Barbell Shrugs + Dumbbell Upright Row</h5><div class="why">Trap hypertrophy. Big traps = dominant look and powerful neck support. Critical in contact situations.</div><div class="ex-pills"><span class="pill sets">4 Sets</span><span class="pill reps">12–15 Reps</span><span class="pill rest">90 sec</span></div></div>
+    </div>
+    <div class="ex-block">
+      <div><h5>5. Barbell Curl (21s) + Hammer Curls</h5><div class="why">Bicep peak and brachialis (outer arm) development. 21s target all portions of the bicep in one set.</div><div class="ex-pills"><span class="pill sets">3 Sets each</span><span class="pill reps">21s / 10–12 Reps</span><span class="pill rest">90 sec</span></div></div>
+    </div>
+    <div class="ex-block">
+      <div><h5>6. Incline Dumbbell Curl + Reverse Curl</h5><div class="why">Full bicep stretch under load. Reverse curl builds forearm strength — crucial for handling, lineouts and contact work.</div><div class="ex-pills"><span class="pill sets">3 Sets each</span><span class="pill reps">12 Reps</span><span class="pill rest">60 sec</span></div></div>
+    </div>
+
+    <div class="divider"></div>
+    <div class="section-head" style="padding-left:0;padding-right:0"><div class="eyebrow">Thursday</div><h3>Legs B — Hinge Dominant & Plyometrics</h3></div>
+    <div class="ex-block">
+      <div><h5>1. Romanian Deadlift</h5><div class="why">Posterior chain king. Hamstring and glute development that directly powers your sprint acceleration and tackle power.</div><div class="ex-pills"><span class="pill sets">4 Sets</span><span class="pill reps">6–8 Reps (heavy)</span><span class="pill rest">3 min</span><span class="pill tempo">4-1-1-0 (slow down)</span></div></div>
+    </div>
+    <div class="ex-block">
+      <div><h5>2. Trap Bar Deadlift (or Conventional)</h5><div class="why">Full posterior chain. Builds raw strength that transfers to every aspect of rugby. Once technique is solid, this becomes your strength test.</div><div class="ex-pills"><span class="pill sets">4 Sets</span><span class="pill reps">5–6 Reps</span><span class="pill rest">3–4 min</span></div></div>
+    </div>
+    <div class="ex-block">
+      <div><h5>3. Nordic Hamstring Curl</h5><div class="why">The MOST important hamstring exercise for rugby. Eccentric hamstring strength is the primary injury prevention tool for sprint-heavy athletes. Non-negotiable.</div><div class="ex-pills"><span class="pill sets">3 Sets</span><span class="pill reps">5–8 Reps (controlled)</span><span class="pill rest">2 min</span></div></div>
+    </div>
+    <div class="ex-block">
+      <div><h5>4. Hip Thrust (Barbell)</h5><div class="why">Glute maximum activation. Powers your drive phase in sprinting. Glutes are the biggest muscle in the body — train them hard.</div><div class="ex-pills"><span class="pill sets">4 Sets</span><span class="pill reps">10–12 Reps</span><span class="pill rest">2 min</span><span class="pill tempo">1-1-1-2</span></div></div>
+    </div>
+    <div class="ex-block">
+      <div><h5>5. Plyometric Finisher (post gym)</h5><div class="why">Activates fast-twitch fibres after heavy loading. Box jumps and broad jumps at the end of Legs B is a potentiation protocol.</div><div class="ex-pills"><span class="pill sets">3 Sets each</span><span class="pill reps">5 Box Jumps / 5 Broad Jumps</span><span class="pill rest">2 min</span></div></div>
+    </div>
+
+    <div class="divider"></div>
+    <div class="section-head" style="padding-left:0;padding-right:0"><div class="eyebrow">Friday</div><h3>Athletic Day — Power & Core</h3></div>
+    <div class="ex-block">
+      <div><h5>1. Hang Power Clean</h5><div class="why">The ultimate rugby exercise. Develops explosive triple extension (ankle, knee, hip) — the same movement pattern used in every sprint stride and tackle impact.</div><div class="ex-pills"><span class="pill sets">5 Sets</span><span class="pill reps">3 Reps (technical)</span><span class="pill rest">3 min</span></div></div>
+    </div>
+    <div class="ex-block">
+      <div><h5>2. Overhead Press (Barbell Standing)</h5><div class="why">Full-body pressing. Develops shoulder strength and core stability simultaneously. Standing version uses more athletic muscle recruitment than seated.</div><div class="ex-pills"><span class="pill sets">4 Sets</span><span class="pill reps">5–6 Reps</span><span class="pill rest">2–3 min</span></div></div>
+    </div>
+    <div class="ex-block">
+      <div><h5>3. Farmer's Carries + Suitcase Carries</h5><div class="why">Loaded carries build grip strength, trap size, core stability and mental toughness. Simulate carrying a ball through contact.</div><div class="ex-pills"><span class="pill sets">4 Sets</span><span class="pill reps">20m each variation</span><span class="pill rest">90 sec</span></div></div>
+    </div>
+    <div class="ex-block">
+      <div><h5>4. Explosive Medicine Ball Slams + Rotational Throws</h5><div class="why">Full-body power expression. Rotational throws mimic the twist mechanics in fending, passing and tackle breaking.</div><div class="ex-pills"><span class="pill sets">3 Sets</span><span class="pill reps">8 each</span><span class="pill rest">90 sec</span></div></div>
+    </div>
+    <div class="ex-block">
+      <div><h5>5. Core Circuit (see Core & Abs section)</h5><div class="why">Friday core work hits the abs hard after a week of heavy training. Weighted ab work at the end of the week when caloric surplus supports muscle growth.</div><div class="ex-pills"><span class="pill sets">3–4 rounds</span><span class="pill reps">See core panel</span><span class="pill rest">60 sec between rounds</span></div></div>
+    </div>
+
+    <div class="card mt-16">
+      <div class="card-header"><div class="card-icon gold">📈</div><h4>Progression System</h4></div>
+      <p><strong>Progressive Overload Rule:</strong> When you can complete all reps in all sets with perfect form, add weight next session. Suggested increases: 2.5kg on upper body exercises, 5kg on lower body exercises.</p>
+      <p><strong>Phase Progression:</strong></p>
+      <div class="table-wrap" style="margin-bottom:0">
+        <table>
+          <thead><tr><th>Phase</th><th>Rep Ranges</th><th>Rest</th><th>Focus</th></tr></thead>
+          <tbody>
+            <tr><td>Weeks 1–4</td><td>8–12 (hypertrophy)</td><td>90s–2min</td><td>Volume accumulation</td></tr>
+            <tr><td>Weeks 5–8</td><td>5–8 (strength)</td><td>2–4min</td><td>Intensity increase</td></tr>
+            <tr><td>Weeks 9–12</td><td>Mixed 3–6 / 10–15</td><td>Variable</td><td>Strength + peak</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== SPRINT ==================== -->
+<div id="panel-sprint" class="panel">
+  <div class="hero">
+    <div class="hero-eyebrow">Speed Development</div>
+    <h2>Sprint<br><span>Session</span></h2>
+    <p>Complete acceleration, max velocity, and agility drills. Full session with specific distances, rest periods, and coaching cues. Designed for a wing/centre.</p>
+  </div>
+
+  <div class="section-head"><div class="eyebrow">Warm-Up</div><h3>Sprint Activation Protocol</h3><p>Never skip this. 15 minutes before any sprint work.</p></div>
+  <div class="content-zone">
+    <div class="card">
+      <div class="card-header"><div class="card-icon gold">⚡</div><h4>Sprint Warm-Up Sequence (15 min)</h4></div>
+      <div class="table-wrap" style="margin-bottom:0">
+        <table>
+          <thead><tr><th>#</th><th>Drill</th><th>Distance/Reps</th><th>Focus</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td>Jog (easy)</td><td>400m</td><td>Blood flow</td></tr>
+            <tr><td>2</td><td>High Knees</td><td>2 × 20m</td><td>Hip flexor activation</td></tr>
+            <tr><td>3</td><td>Butt Kicks</td><td>2 × 20m</td><td>Hamstring activation</td></tr>
+            <tr><td>4</td><td>A-Skip</td><td>2 × 20m</td><td>Sprint mechanics, dorsiflexion</td></tr>
+            <tr><td>5</td><td>B-Skip</td><td>2 × 20m</td><td>Hip extension pattern</td></tr>
+            <tr><td>6</td><td>Lateral Shuffles</td><td>2 × 10m each way</td><td>Lateral prep</td></tr>
+            <tr><td>7</td><td>Carioca</td><td>2 × 20m</td><td>Hip rotation mobility</td></tr>
+            <tr><td>8</td><td>Ankling Drill</td><td>2 × 20m</td><td>Ankle stiffness, ground contact</td></tr>
+            <tr><td>9</td><td>Progressive Build-Ups (50–75–90–100%)</td><td>4 × 40m</td><td>CNS ramp-up</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="section-head" style="padding-left:0"><div class="eyebrow">Block 1 — Acceleration</div><h3>10m & 20m Acceleration Drills</h3><p>Ground contact time, triple extension, drive phase. This is what separates players who break the first line from those who don't.</p></div>
+
+    <div class="ex-block">
+      <div>
+        <h5>1. Falling Starts × 10m</h5>
+        <div class="why">Stand tall, let body fall forward past balance point, then explode. Teaches forward lean in drive phase — the most common acceleration fault in rugby players.</div>
+        <div class="ex-pills"><span class="pill sets">6 Reps</span><span class="pill reps">10m each</span><span class="pill rest">2 min full recovery</span></div>
+      </div>
+    </div>
+    <div class="ex-block">
+      <div>
+        <h5>2. Push-Up Start × 20m</h5>
+        <div class="why">Simulates getting up from a ruck and accelerating immediately. From press-up position, explode to feet and sprint. Specific to rugby match scenarios.</div>
+        <div class="ex-pills"><span class="pill sets">5 Reps</span><span class="pill reps">20m each</span><span class="pill rest">90 sec</span></div>
+      </div>
+    </div>
+    <div class="ex-block">
+      <div>
+        <h5>3. 3-Point Stance Start × 30m</h5>
+        <div class="why">Athletic start position. Develops explosive first-step quickness from a ready position. Used by centres when setting for a break from set piece.</div>
+        <div class="ex-pills"><span class="pill sets">5 Reps</span><span class="pill reps">30m each</span><span class="pill rest">2 min</span></div>
+      </div>
+    </div>
+    <div class="ex-block">
+      <div>
+        <h5>4. Hill Sprints (if available near Powderham)</h5>
+        <div class="why">Forced forward lean, builds drive phase mechanics and posterior chain. Powderham area has suitable inclines. 6–8° gradient ideal.</div>
+        <div class="ex-pills"><span class="pill sets">6–8 Reps</span><span class="pill reps">30–40m uphill</span><span class="pill rest">Full recovery walk back</span></div>
+      </div>
+    </div>
+
+    <div class="section-head" style="padding-left:0"><div class="eyebrow">Block 2 — Max Velocity</div><h3>Flying Sprints & Top Speed</h3></div>
+    <div class="ex-block">
+      <div>
+        <h5>5. Flying 20s (run-in 20m → time 20m)</h5>
+        <div class="why">Max velocity training. Build to full speed over 20m run-in, then sprint maximum effort for 20m. This is where wing/centre top speed is developed.</div>
+        <div class="ex-pills"><span class="pill sets">4–6 Reps</span><span class="pill reps">40m total (20 fly)</span><span class="pill rest">4–5 min full recovery</span></div>
+      </div>
+    </div>
+    <div class="ex-block">
+      <div>
+        <h5>6. 40m Timed Sprints</h5>
+        <div class="why">Full speed test. 40m is the critical rugby distance — most tries involve a 30–50m sprint. Time monthly and aim to reduce by 0.2s over 12 weeks.</div>
+        <div class="ex-pills"><span class="pill sets">3–4 Reps</span><span class="pill reps">40m</span><span class="pill rest">5 min full recovery</span></div>
+      </div>
+    </div>
+    <div class="ex-block">
+      <div>
+        <h5>7. 60m Sprint</h5>
+        <div class="why">Extended sprint testing top speed maintenance. How far can you hold max velocity? Wings need top speed that doesn't drop in last 20m.</div>
+        <div class="ex-pills"><span class="pill sets">2–3 Reps</span><span class="pill reps">60m</span><span class="pill rest">6 min full recovery</span></div>
+      </div>
+    </div>
+
+    <div class="section-head" style="padding-left:0"><div class="eyebrow">Block 3 — Agility & COD</div><h3>Change of Direction Drills</h3><p>These are THE most rugby-specific sprint drills. Inside centres and wings need elite COD ability to beat defenders and cover ground defensively.</p></div>
+    <div class="ex-block">
+      <div>
+        <h5>8. 5-10-5 Pro Agility (Shuttle)</h5>
+        <div class="why">Sprint 5m right, plant hard, sprint 10m left, plant, sprint 5m back. Tests deceleration, plant mechanics and re-acceleration. Benchmark drill for academy trials.</div>
+        <div class="ex-pills"><span class="pill sets">5 Reps each direction</span><span class="pill rest">2 min between</span></div>
+      </div>
+    </div>
+    <div class="ex-block">
+      <div>
+        <h5>9. L-Drill (3-Cone Drill)</h5>
+        <div class="why">Multi-directional speed. Sprint, curl, change angle. Mimics the cuts and angles used when beating a defender in open play.</div>
+        <div class="ex-pills"><span class="pill sets">6 Reps</span><span class="pill rest">90 sec between</span></div>
+      </div>
+    </div>
+    <div class="ex-block">
+      <div>
+        <h5>10. T-Drill</h5>
+        <div class="why">Four-directional agility. Forward, lateral both ways, backward. Complete athleticism test — used in professional rugby academy trials.</div>
+        <div class="ex-pills"><span class="pill sets">5 Reps</span><span class="pill rest">2 min between</span></div>
+      </div>
+    </div>
+    <div class="ex-block">
+      <div>
+        <h5>11. Reactive Agility — Mirror Drill</h5>
+        <div class="why">Partner mirrors your movements. Develops reactive (not pre-planned) change of direction. Match-realistic — defenders react to you, not the other way around.</div>
+        <div class="ex-pills"><span class="pill sets">4 × 10 sec bouts</span><span class="pill rest">60 sec between</span></div>
+      </div>
+    </div>
+    <div class="ex-block">
+      <div>
+        <h5>12. Ladder Drills — 4 Patterns</h5>
+        <div class="why">Coordination, foot speed, and neuromuscular patterning. Patterns: in-in-out-out, lateral hop, Ickey shuffle, single-leg hops. 2 lengths each.</div>
+        <div class="ex-pills"><span class="pill sets">2 passes each pattern</span><span class="pill rest">45 sec between</span></div>
+      </div>
+    </div>
+
+    <div class="section-head" style="padding-left:0"><div class="eyebrow">Benchmarks</div><h3>Speed Targets — Track Your Times</h3></div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Distance</th><th>Current Target</th><th>Academy Standard</th><th>Professional Target</th></tr></thead>
+        <tbody>
+          <tr><td>10m (acceleration)</td><td>1.70–1.80 sec</td><td>1.65 sec</td><td>1.55 sec</td></tr>
+          <tr><td>20m (drive phase)</td><td>2.90–3.00 sec</td><td>2.80 sec</td><td>2.65 sec</td></tr>
+          <tr><td>40m (full effort)</td><td>5.00–5.10 sec</td><td>4.85 sec</td><td>4.70 sec</td></tr>
+          <tr><td>5-10-5 shuttle</td><td>4.6–4.8 sec</td><td>4.4 sec</td><td>4.2 sec</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <div class="card-header"><div class="card-icon red">🔧</div><h4>Sprint Mechanics Cues</h4></div>
+      <p><strong>Drive Phase (0–10m):</strong> Low body angle (45°), powerful push with triple extension (ankle-knee-hip), high knee drive, arm drives from cheek to hip pocket, NO lateral sway.</p>
+      <p><strong>Transition Phase (10–20m):</strong> Gradually rising body angle, increase stride frequency, arms stay tight and fast, looking 10m ahead.</p>
+      <p><strong>Max Velocity (20m+):</strong> Tall running posture, 90° knee lift, foot strikes under hip not in front, jaw relaxed, shoulders relaxed, chest up. Tension kills speed.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== PLYO ==================== -->
+<div id="panel-plyo" class="panel">
+  <div class="hero">
+    <div class="hero-eyebrow">Explosive Power</div>
+    <h2>Plyometric<br><span>System</span></h2>
+    <p>Lower and upper body plyometrics. Frequency: 2× per week (Tuesday post-gym & Thursday post-gym). Volume builds through the 12 weeks.</p>
+  </div>
+  <div class="section-head"><div class="eyebrow">Lower Body</div><h3>Power Development Drills</h3></div>
+  <div class="content-zone">
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Exercise</th><th>Sets × Reps</th><th>Rest</th><th>Rugby Benefit</th><th>Phase</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Box Jumps</strong> (60cm box)</td><td>4×5</td><td>2 min</td><td>Explosive hip extension — sprint drive phase power for breaking through gaps</td><td><span class="badge-green">All phases</span></td></tr>
+          <tr><td><strong>Broad Jumps</strong></td><td>4×5</td><td>2 min</td><td>Horizontal power — direct carry to step mechanics and sidestep explosiveness</td><td><span class="badge-green">All phases</span></td></tr>
+          <tr><td><strong>Depth Jumps</strong> (step off, land, jump)</td><td>3×4</td><td>3 min</td><td>Reactive strength — stiffness in ground contact. Critical for repeated sprint ability</td><td><span class="badge-gold">Weeks 5+</span></td></tr>
+          <tr><td><strong>Hurdle Hops</strong> (bilateral)</td><td>3×6 hurdles</td><td>2 min</td><td>Ankle stiffness, elastic energy — reduces ground contact time in sprinting</td><td><span class="badge-green">All phases</span></td></tr>
+          <tr><td><strong>Single-Leg Hops</strong> (for distance)</td><td>3×5 each</td><td>2 min</td><td>Unilateral power — all change of direction happens on one leg. Injury prevention</td><td><span class="badge-gold">Weeks 3+</span></td></tr>
+          <tr><td><strong>Bounds (alt. leg)</strong></td><td>3×20m</td><td>2 min</td><td>Stride length and horizontal power. Directly improves top-end speed between 20–40m</td><td><span class="badge-green">All phases</span></td></tr>
+          <tr><td><strong>Lateral Bounds</strong></td><td>3×6 each way</td><td>90 sec</td><td>Lateral explosiveness for sidesteps, cutting, defensive repositioning</td><td><span class="badge-gold">Weeks 4+</span></td></tr>
+          <tr><td><strong>Pogo Jumps</strong></td><td>3×15</td><td>90 sec</td><td>Ankle stiffness and Achilles tendon reactivity — reduces sprint energy leak</td><td><span class="badge-green">All phases</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="section-head" style="padding-left:0"><div class="eyebrow">Upper Body</div><h3>Explosive Upper Body Power</h3></div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Exercise</th><th>Sets × Reps</th><th>Rugby Benefit</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Medicine Ball Chest Pass</strong> (wall or partner)</td><td>4×8</td><td>Explosive chest drive — offloading through contact, carrying through tackles</td></tr>
+          <tr><td><strong>Overhead Med Ball Slam</strong></td><td>4×8</td><td>Full-body power expression, lat activation, core explosiveness, aggression release</td></tr>
+          <tr><td><strong>Rotational Wall Throw</strong> (right + left)</td><td>3×8 each side</td><td>Rotational power — passing mechanics, fending, turning in contact. Bilateral work</td></tr>
+          <tr><td><strong>Explosive Push-Ups</strong> (clap or band-assisted)</td><td>3×6–8</td><td>Chest press power. Simulates pushing opponents in contact, getting off the floor fast</td></tr>
+          <tr><td><strong>Med Ball Rotational Scoop Toss</strong></td><td>3×6 each side</td><td>Hip-to-shoulder power chain. Your passing power and side-step mechanics originate here</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <div class="card-header"><div class="card-icon red">📈</div><h4>12-Week Plyo Volume Progression</h4></div>
+      <div class="table-wrap" style="margin-bottom:0">
+        <table>
+          <thead><tr><th>Phase</th><th>Weekly Contacts</th><th>Intensity</th><th>Focus</th></tr></thead>
+          <tbody>
+            <tr><td>Weeks 1–4</td><td>80–100 contacts</td><td>Low-moderate</td><td>Technique, bilateral jumps, no depth jumps</td></tr>
+            <tr><td>Weeks 5–8</td><td>120–150 contacts</td><td>Moderate-high</td><td>Add depth jumps, single-leg work, bounds</td></tr>
+            <tr><td>Weeks 9–12</td><td>80–100 contacts (peak quality)</td><td>High</td><td>Max velocity work, reduce volume, max power</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== CONDITIONING ==================== -->
+<div id="panel-conditioning" class="panel">
+  <div class="hero">
+    <div class="hero-eyebrow">Match Fitness</div>
+    <h2>Conditioning<br><span>Programme</span></h2>
+    <p>Rugby-specific repeated sprint ability, Bronco preparation, and aerobic base work designed for a wing/centre covering 6–8km per match at varying intensities.</p>
+  </div>
+  <div class="section-head"><div class="eyebrow">Rugby Fitness</div><h3>Conditioning Sessions</h3></div>
+  <div class="content-zone">
+    <div class="card">
+      <div class="card-header"><div class="card-icon red">🏃</div><h4>The Bronco Test — What It Is & How to Prepare</h4></div>
+      <p>The Bronco is the standard rugby fitness test. Sprint 20m × 5 = 100m. Completed 3 times (300m total). Target times: <strong>&lt;4:40 (good) | &lt;4:20 (excellent)</strong> for your age group. Under 4:15 is academy-level.</p>
+    </div>
+
+    <div class="ex-block">
+      <div>
+        <h5>Bronco Builder A — Volume Sets</h5>
+        <div class="why">Run the Bronco twice with 5 minutes rest. Build aerobic capacity to complete both sets under target time.</div>
+        <div class="ex-pills"><span class="pill sets">2 × Full Bronco</span><span class="pill rest">5 min between</span><span class="pill reps">Weekly (Tuesday or Thursday)</span></div>
+      </div>
+    </div>
+    <div class="ex-block">
+      <div>
+        <h5>Repeated Sprint Session (RSS)</h5>
+        <div class="why">5 × 30m sprints with only 20 seconds rest. Simulates rugby match demands. Rest is deliberately short to develop lactic tolerance and recovery speed.</div>
+        <div class="ex-pills"><span class="pill sets">4–5 sets of 5</span><span class="pill reps">30m sprints</span><span class="pill rest">20 sec between sprints, 3 min between sets</span></div>
+      </div>
+    </div>
+    <div class="ex-block">
+      <div>
+        <h5>Interval Running — Rugby Zones</h5>
+        <div class="why">Alternating 15-second high intensity with 15 seconds walk/jog. Mimics the stop-start nature of rugby. Far superior to long steady runs for rugby-specific fitness.</div>
+        <div class="ex-pills"><span class="pill sets">10–15 min total</span><span class="pill reps">15s on / 15s off</span><span class="pill rest">Continuous</span></div>
+      </div>
+    </div>
+    <div class="ex-block">
+      <div>
+        <h5>3 × 800m Time Trial</h5>
+        <div class="why">Aerobic base testing and development. Target each 800m in under 3 min. Builds the aerobic engine that allows you to sprint multiple times in a match.</div>
+        <div class="ex-pills"><span class="pill sets">3 Reps</span><span class="pill reps">800m each</span><span class="pill rest">3 min between</span></div>
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Conditioning Type</th><th>Frequency</th><th>When</th><th>Notes</th></tr></thead>
+        <tbody>
+          <tr><td>Bronco Builder</td><td>1× weekly</td><td>Saturday or standalone</td><td>Test monthly with full rest</td></tr>
+          <tr><td>Repeated Sprints</td><td>1–2× weekly</td><td>End of sprint session</td><td>Only when fully recovered</td></tr>
+          <tr><td>Interval Runs</td><td>1× weekly</td><td>Sunday active recovery</td><td>Low intensity intervals</td></tr>
+          <tr><td>Aerobic steady</td><td>1× weekly</td><td>Sunday or Wednesday</td><td>20–30 min easy jog</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== RUGBY FIELD SESSION ==================== -->
+<div id="panel-rugby" class="panel">
+  <div class="hero">
+    <div class="hero-eyebrow">On-Field Training</div>
+    <h2>Rugby Field<br><span>Session</span></h2>
+    <p>Complete field session requiring only: one rugby ball, football goals (no rugby posts needed), and open grass. No other equipment. Saturday mornings.</p>
+  </div>
+  <div class="section-head"><div class="eyebrow">Session Overview</div><h3>Singular Rugby Field Session — 75 min</h3><p>Designed for solo or with 1 partner. Uses football goals as targets. All drills are outside-centre/wing specific.</p></div>
+  <div class="content-zone">
+    <div class="alert red"><span class="icon">🏉</span><div><strong>Equipment:</strong> 1 rugby ball · Football goals (target practice) · Open grass field · Cones (optional — use items from pockets/bag as markers if needed) · Your trainers or rugby boots.</div></div>
+
+    <h4 class="sub">PHASE 1 — Activation & Warm-Up (12 min)</h4>
+    <div class="ex-block">
+      <div>
+        <h5>Dynamic Warm-Up Sequence</h5>
+        <div class="why">Prepare joints, activate neural patterns before ball work. Do not go straight into skills cold.</div>
+        <div class="ex-pills"><span class="pill sets">1 pass each</span><span class="pill reps">40m length</span></div>
+        <ul class="ingredient-list" style="margin-top:8px">
+          <li>Jog the length × 2 (easy)</li>
+          <li>High knees × 2 lengths</li>
+          <li>Butt kicks × 2 lengths</li>
+          <li>Lateral shuffles (facing pitch) × 2 lengths</li>
+          <li>Backpedal × 1 length</li>
+          <li>Carioca × 2 lengths</li>
+          <li>A-skip × 2 lengths</li>
+          <li>Sprint build-ups at 60-70-80-90% × 4 × 40m</li>
+        </ul>
+      </div>
+    </div>
+
+    <h4 class="sub mt-24">PHASE 2 — Ball Handling & Passing (15 min)</h4>
+    <div class="ex-block">
+      <div>
+        <h5>Drill 1 — Wall Passing (or self-passing against fence)</h5>
+        <div class="why">Ball familiarity, left and right hand passes. If solo, toss ball ahead and practice catching at pace.</div>
+        <div class="ex-pills"><span class="pill sets">5 min</span><span class="pill reps">Continuous</span></div>
+      </div>
+    </div>
+    <div class="ex-block">
+      <div>
+        <h5>Drill 2 — Drop Catch & Drive (solo or partner)</h5>
+        <div class="why">Drop ball, react, pick up under fatigue. Simulates ball off the floor in match. Sprint 10m after pick-up every rep.</div>
+        <div class="ex-pills"><span class="pill sets">3 sets × 8 reps</span><span class="pill rest">60 sec between sets</span></div>
+      </div>
+    </div>
+    <div class="ex-block">
+      <div>
+        <h5>Drill 3 — Running Lines with Ball Carry</h5>
+        <div class="why">Sprint a straight line, angle left, sprint, angle right, sprint. Two-handed carry in contact position. 60m total. Develops running with ball in hand at pace.</div>
+        <div class="ex-pills"><span class="pill sets">6 reps</span><span class="pill rest">90 sec between</span></div>
+      </div>
+    </div>
+
+    <h4 class="sub mt-24">PHASE 3 — Kicking Skills (15 min)</h4>
+    <div class="ex-block">
+      <div>
+        <h5>Drill 4 — Chip Kick into Football Goal</h5>
+        <div class="why">Outside centres must chip-kick over the defensive line. Football goal acts as the frame. Aim for top third of goal. Left and right foot.</div>
+        <div class="ex-pills"><span class="pill sets">10 attempts each foot</span><span class="pill rest">Walk to retrieve ball</span></div>
+      </div>
+    </div>
+    <div class="ex-block">
+      <div>
+        <h5>Drill 5 — Grubber Kick Through Goal Posts Base</h5>
+        <div class="why">Grubber kick along ground between goalposts. Simulates kicking through a gap behind defensive line. Critical skill for outside centre.</div>
+        <div class="ex-pills"><span class="pill sets">3 sets × 6 reps</span><span class="pill rest">Walk to retrieve</span></div>
+      </div>
+    </div>
+    <div class="ex-block">
+      <div>
+        <h5>Drill 6 — Punt Kick for Distance & Accuracy</h5>
+        <div class="why">Spiral punt — aim to land ball in marked zone (cone/marker) 40m away. Develops kicking from hand — wings are expected to kick well in modern rugby.</div>
+        <div class="ex-pills"><span class="pill sets">3 sets × 8 kicks</span><span class="pill rest">Walk to retrieve</span></div>
+      </div>
+    </div>
+
+    <h4 class="sub mt-24">PHASE 4 — Sprint & Agility With Ball (18 min)</h4>
+    <div class="ex-block">
+      <div>
+        <h5>Drill 7 — Beat the Shadow (solo)</h5>
+        <div class="why">Sprint at 75%, sidestep at a marker, accelerate to full speed. Left sidestep, right sidestep alternating. This is your primary outside-centre skill.</div>
+        <div class="ex-pills"><span class="pill sets">8 reps each direction</span><span class="pill reps">50m total per rep</span><span class="pill rest">90 sec recovery</span></div>
+      </div>
+    </div>
+    <div class="ex-block">
+      <div>
+        <h5>Drill 8 — Dot Drill (5 markers in X pattern)</h5>
+        <div class="why">Set up 5 markers in X shape (2m apart). Move between them with and without ball. Foot speed, coordination, balance — the foundation of agility.</div>
+        <div class="ex-pills"><span class="pill sets">4 × 30 sec</span><span class="pill rest">60 sec between</span></div>
+      </div>
+    </div>
+    <div class="ex-block">
+      <div>
+        <h5>Drill 9 — Try Scoring Sprint Circuit</h5>
+        <div class="why">Place markers at try line. Sprint 30m with ball, plant, sidestep, score try under imaginary posts (football goal cross-bar = posts). Walk back, repeat. Develops composure at pace.</div>
+        <div class="ex-pills"><span class="pill sets">10 reps</span><span class="pill rest">45 sec walk-back recovery</span></div>
+      </div>
+    </div>
+    <div class="ex-block">
+      <div>
+        <h5>Drill 10 — Conditioned Repeated Sprint Circuit</h5>
+        <div class="why">Sprint 40m, touch goal post base (or marker), sprint back 40m, touch, sprint diagonally to far corner 40m. Three sprints continuous = 1 rep. 30 sec rest. Builds match fitness and speed endurance simultaneously.</div>
+        <div class="ex-pills"><span class="pill sets">5–6 reps</span><span class="pill rest">30 sec between reps</span></div>
+      </div>
+    </div>
+
+    <h4 class="sub mt-24">PHASE 5 — Contact Conditioning (10 min)</h4>
+    <div class="ex-block">
+      <div>
+        <h5>Drill 11 — Hit Pad (Wall) & Drive</h5>
+        <div class="why">If a padded wall or tree is available — hit with shoulder, drive 3 steps. Develops contact readiness without a partner. Carry ball into contact position every rep.</div>
+        <div class="ex-pills"><span class="pill sets">3 × 8 hits</span><span class="pill rest">60 sec between</span></div>
+      </div>
+    </div>
+    <div class="ex-block">
+      <div>
+        <h5>Drill 12 — Get Up & Go</h5>
+        <div class="why">Lie face down on ground (simulating being tackled). Ball under body. Scramble up, place ball, sprint 20m. The fastest-rising players dominate breakdown situations.</div>
+        <div class="ex-pills"><span class="pill sets">10 reps</span><span class="pill rest">45 sec between</span></div>
+      </div>
+    </div>
+
+    <h4 class="sub mt-24">PHASE 6 — Cool Down (5 min)</h4>
+    <div class="card">
+      <p>Easy 400m jog. Static stretches: hip flexors, hamstrings, quads, calves, groin. 30 seconds each position. Drink 500ml water. Begin evening stretch routine when back home.</p>
+    </div>
+
+    <div class="alert green"><span class="icon">🏆</span><div><strong>Key Coaching Points for Outside Centre/Wing:</strong> Every drill should be done with intent — footwork at pace, ball in two hands, eyes up scanning. The skills you practice at 80–90% speed will be available to you at 100% in a match. Never drill lazily.</div></div>
+  </div>
+</div>
+
+<!-- ==================== CORE ==================== -->
+<div id="panel-core" class="panel">
+  <div class="hero">
+    <div class="hero-eyebrow">Abs & Core</div>
+    <h2>Core &<br><span>Abs Programme</span></h2>
+    <p>3–4 sessions per week. Weighted progressively. Designed for visible, thick abdominals whilst remaining in a calorie surplus for muscle growth.</p>
+  </div>
+  <div class="section-head"><div class="eyebrow">Science</div><h3>How to Build Thick Abs in a Surplus</h3></div>
+  <div class="content-zone">
+    <div class="alert gold"><span class="icon">💡</span><div><strong>Key Principle:</strong> Abs are a muscle. They grow like any other muscle — through progressive overload. You CAN build thick, visible abs in a calorie surplus. The key is weighted exercises (crunches with plates, hanging leg raises, cable crunches) not just planks and sit-ups.</div></div>
+
+    <h4 class="sub">Core Session A — Weighted Strength (Monday after gym)</h4>
+    <div class="ex-block"><div><h5>1. Cable Crunch (kneel)</h5><div class="why">The best weighted ab exercise. Targets rectus abdominis under load. Treat this like a bicep curl — progressive weight each week.</div><div class="ex-pills"><span class="pill sets">4 Sets</span><span class="pill reps">12–15 Reps</span><span class="pill rest">60 sec</span></div></div></div>
+    <div class="ex-block"><div><h5>2. Hanging Leg Raises (knees to chest → straight leg progress)</h5><div class="why">Lower ab development. Adds length and definition to the bottom portion of the six-pack. Add ankle weights as you progress.</div><div class="ex-pills"><span class="pill sets">4 Sets</span><span class="pill reps">10–15 Reps</span><span class="pill rest">60 sec</span></div></div></div>
+    <div class="ex-block"><div><h5>3. Weighted Decline Sit-Up (hold plate on chest)</h5><div class="why">Full range crunch under load. Develops the upper abs visible when shirt comes off.</div><div class="ex-pills"><span class="pill sets">3 Sets</span><span class="pill reps">12–15 Reps</span><span class="pill rest">45 sec</span></div></div></div>
+    <div class="ex-block"><div><h5>4. Pallof Press (cable anti-rotation)</h5><div class="why">Rugby-specific. Trains the core to resist rotation — essential for staying on your feet when hit from the side in tackle situations.</div><div class="ex-pills"><span class="pill sets">3 Sets each side</span><span class="pill reps">10–12 Reps</span><span class="pill rest">45 sec</span></div></div></div>
+
+    <h4 class="sub mt-24">Core Session B — Rugby Power (Thursday after gym)</h4>
+    <div class="ex-block"><div><h5>1. Landmine Rotations (or woodchop with cable)</h5><div class="why">Rotational power — exactly the movement you use when passing, fending and turning. Builds the obliques for that athletic tapered look.</div><div class="ex-pills"><span class="pill sets">3 Sets each side</span><span class="pill reps">10 Reps</span><span class="pill rest">60 sec</span></div></div></div>
+    <div class="ex-block"><div><h5>2. Ab Wheel Rollout</h5><div class="why">One of the hardest ab exercises. Develops the long head of the rectus abdominis and transverse abdominis. Start from knees, progress to standing.</div><div class="ex-pills"><span class="pill sets">4 Sets</span><span class="pill reps">8–12 Reps</span><span class="pill rest">60 sec</span></div></div></div>
+    <div class="ex-block"><div><h5>3. Suitcase Deadlift Hold (static)</h5><div class="why">Single-arm heavy carry — loaded lateral flexion. Develops the QL and obliques for absorbing hits from the side in contact.</div><div class="ex-pills"><span class="pill sets">3 Sets</span><span class="pill reps">30–40 sec hold each side</span><span class="pill rest">60 sec</span></div></div></div>
+    <div class="ex-block"><div><h5>4. L-Sit Hold (parallel bars or floor)</h5><div class="why">Extreme lower ab and hip flexor strength. Develops the visible V-lines and lower core. Progress from 10 to 30 seconds over the programme.</div><div class="ex-pills"><span class="pill sets">4 Sets</span><span class="pill reps">10–30 sec hold</span><span class="pill rest">60 sec</span></div></div></div>
+
+    <h4 class="sub mt-24">Core Session C — Volume Pump (Friday — end of gym)</h4>
+    <div class="ex-block"><div><h5>Giant Set: 4 exercises, no rest between, 60 sec after</h5><div class="why">High volume circuit at end of week for maximum ab pump and metabolic stimulus. Do 3–4 rounds.</div>
+    <ul class="ingredient-list" style="margin-top:8px">
+      <li>Cable Crunch × 15</li>
+      <li>Hanging Leg Raise × 12</li>
+      <li>Plank with hip dip × 20</li>
+      <li>Bicycle Crunch × 20 each side</li>
+    </ul>
+    <div class="ex-pills"><span class="pill sets">3–4 Rounds</span><span class="pill rest">60 sec after each round</span></div></div></div>
+  </div>
+</div>
+
+<!-- ==================== MORNING STRETCH ==================== -->
+<div id="panel-stretch" class="panel">
+  <div class="hero">
+    <div class="hero-eyebrow">Daily Routine</div>
+    <h2>Morning<br><span>Stretch Routine</span></h2>
+    <p>Complete this every morning before breakfast. 12 minutes. Activates muscles, increases joint mobility, reduces injury risk from the first movement of the day.</p>
+  </div>
+  <div class="section-head"><div class="eyebrow">Routine</div><h3>12-Minute Morning Activation</h3><p>Dynamic stretching — movement-based. Never static stretch cold muscles first thing.</p></div>
+  <div class="content-zone">
+    <div class="alert green"><span class="icon">⏰</span><div><strong>When:</strong> Every morning within 20 minutes of waking. Before any food. Do not skip this — it takes 12 minutes and reduces injury risk by up to 40% in sprint athletes.</div></div>
+
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>#</th><th>Exercise</th><th>Duration/Reps</th><th>Focus Area</th><th>Why</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td><strong>Cat-Cow Stretch</strong></td><td>10 slow reps</td><td>Thoracic spine</td><td>Wakes up spinal extensors and flexors. Athletes who sit/lie for 8+ hours need this first.</td></tr>
+          <tr><td>2</td><td><strong>Child's Pose to Cobra</strong></td><td>8 slow reps</td><td>Lower back, hip flexors</td><td>Lengthens the anterior chain compressed during sleep. Opens hips for sprint mechanics.</td></tr>
+          <tr><td>3</td><td><strong>World's Greatest Stretch</strong></td><td>5 each side</td><td>Hips, thoracic, hamstring</td><td>Best single stretch in existence. One movement opens hips, rotates thoracic, stretches hamstring and groin.</td></tr>
+          <tr><td>4</td><td><strong>Hip 90/90 Stretch</strong></td><td>40 sec each side</td><td>Hip internal/external rotation</td><td>Groin and hip capsule mobility. Sprint mechanics and sidestep require full hip rotation.</td></tr>
+          <tr><td>5</td><td><strong>Leg Swings (front-back)</strong></td><td>15 each leg</td><td>Hamstrings, hip flexors</td><td>Dynamic hamstring activation. Reduces risk of the most common rugby injury — hamstring strain.</td></tr>
+          <tr><td>6</td><td><strong>Leg Swings (lateral)</strong></td><td>15 each leg</td><td>Groin, abductors</td><td>Lateral hip mobility for sidestep and defensive shuffling.</td></tr>
+          <tr><td>7</td><td><strong>Ankle Circles + Calf Pumps</strong></td><td>20 each ankle</td><td>Ankles, calves</td><td>Ankle mobility is the most underrated sprint performance factor. Non-negotiable for rugby players.</td></tr>
+          <tr><td>8</td><td><strong>Shoulder Circles + Band Pull-Aparts</strong> (or towel)</td><td>15 each direction</td><td>Shoulder rotator cuff</td><td>Prepares shoulder girdle. Shoulder injuries are common in rugby — prevent them daily.</td></tr>
+          <tr><td>9</td><td><strong>Thoracic Rotation (seated or kneeling)</strong></td><td>10 each side</td><td>Upper back rotation</td><td>Passing, turning in contact and scanning the field require thoracic rotation. Stiff upper backs limit all three.</td></tr>
+          <tr><td>10</td><td><strong>Inchworm + Push-Up</strong></td><td>8 reps</td><td>Full chain activation</td><td>Activates shoulders, core, hamstrings and hips in one movement. Last exercise before breakfast.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <div class="card-header"><div class="card-icon green">📋</div><h4>Morning Stretch Checklist</h4></div>
+      <ul class="checklist" id="morning-check">
+        <li onclick="toggleCheck(this)"><div class="check-box">✓</div><span>Cat-Cow × 10 (spine warm-up)</span></li>
+        <li onclick="toggleCheck(this)"><div class="check-box">✓</div><span>Child's Pose to Cobra × 8</span></li>
+        <li onclick="toggleCheck(this)"><div class="check-box">✓</div><span>World's Greatest Stretch × 5 each side</span></li>
+        <li onclick="toggleCheck(this)"><div class="check-box">✓</div><span>90/90 Hip Stretch × 40 sec each</span></li>
+        <li onclick="toggleCheck(this)"><div class="check-box">✓</div><span>Front-back leg swings × 15 each</span></li>
+        <li onclick="toggleCheck(this)"><div class="check-box">✓</div><span>Lateral leg swings × 15 each</span></li>
+        <li onclick="toggleCheck(this)"><div class="check-box">✓</div><span>Ankle circles × 20 each</span></li>
+        <li onclick="toggleCheck(this)"><div class="check-box">✓</div><span>Shoulder circles + pull-aparts × 15</span></li>
+        <li onclick="toggleCheck(this)"><div class="check-box">✓</div><span>Thoracic rotation × 10 each side</span></li>
+        <li onclick="toggleCheck(this)"><div class="check-box">✓</div><span>Inchworm + push-up × 8</span></li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== EVENING STRETCH ==================== -->
+<div id="panel-evening" class="panel">
+  <div class="hero">
+    <div class="hero-eyebrow">Recovery</div>
+    <h2>Evening<br><span>Stretch Routine</span></h2>
+    <p>15 minutes every night. Static and PNF stretching. Promotes recovery, reduces soreness, improves long-term flexibility. Do this in the hour before bed.</p>
+  </div>
+  <div class="section-head"><div class="eyebrow">Routine</div><h3>15-Minute Evening Recovery</h3><p>Static stretching in the evening when muscles are warm. Hold each stretch 30–45 seconds. Breathe deeply. This is when your body resets.</p></div>
+  <div class="content-zone">
+    <div class="alert gold"><span class="icon">🌙</span><div><strong>When:</strong> Every evening 1 hour before sleep. After foam rolling if you have a roller. Deep breathing during each stretch activates the parasympathetic nervous system — you'll sleep deeper and recover faster.</div></div>
+
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>#</th><th>Stretch</th><th>Hold</th><th>Area</th><th>Why It Matters</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td><strong>Standing Quad Stretch</strong></td><td>40 sec each</td><td>Quadriceps</td><td>After leg days, quads shorten. Restore length to maintain sprint mechanics and knee health.</td></tr>
+          <tr><td>2</td><td><strong>Standing Hip Flexor Lunge Stretch</strong></td><td>40 sec each</td><td>Hip flexors, psoas</td><td>The most important stretch for a rugby player. Tight hip flexors limit stride length and cause low back pain.</td></tr>
+          <tr><td>3</td><td><strong>Seated Hamstring Stretch</strong></td><td>40 sec each</td><td>Hamstrings</td><td>Hamstring flexibility is directly linked to sprint speed. Short hamstrings = slower top speed.</td></tr>
+          <tr><td>4</td><td><strong>Butterfly Groin Stretch</strong></td><td>45 sec</td><td>Groin, adductors</td><td>Groin injuries are common in rugby. Daily groin stretching is the primary prevention strategy.</td></tr>
+          <tr><td>5</td><td><strong>Figure-4 Piriformis Stretch</strong> (lying)</td><td>40 sec each</td><td>Glutes, piriformis</td><td>Deep glute stretching after heavy lifting. Prevents sciatic nerve compression and hip tightness.</td></tr>
+          <tr><td>6</td><td><strong>Doorway Chest Stretch</strong></td><td>40 sec each side</td><td>Pectorals, anterior shoulder</td><td>After push days, chest and anterior shoulder tighten. This prevents postural rounding that limits sprint mechanics.</td></tr>
+          <tr><td>7</td><td><strong>Cross-Body Shoulder Stretch</strong></td><td>30 sec each</td><td>Posterior shoulder</td><td>Balances shoulder tension after pressing. Maintains healthy shoulder joint — essential for a contact sport.</td></tr>
+          <tr><td>8</td><td><strong>Seated Thoracic Extension</strong> (over chair or foam roller)</td><td>30–60 sec</td><td>Thoracic spine</td><td>Opens the upper back after a day of training. Maintains posture and rotational range essential for passing.</td></tr>
+          <tr><td>9</td><td><strong>Downward Dog Hold</strong></td><td>45 sec × 2</td><td>Calves, hamstrings, shoulders</td><td>Full posterior chain stretch. Decompresses the spine after a day of loading.</td></tr>
+          <tr><td>10</td><td><strong>Supine Spinal Twist</strong></td><td>45 sec each side</td><td>Lower back, IT band</td><td>Final stretch. Decompresses lumbar spine, releases hip external rotators. Prepares body for sleep recovery.</td></tr>
+          <tr><td>11</td><td><strong>Calf Stretch</strong> (straight + bent knee)</td><td>40 sec × 2 positions</td><td>Gastrocnemius, soleus</td><td>Two-position calf stretching targets both calf muscles. Critical for ankle mobility and Achilles health in sprint athletes.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <div class="card-header"><div class="card-icon gold">📋</div><h4>Evening Routine Checklist</h4></div>
+      <ul class="checklist" id="evening-check">
+        <li onclick="toggleCheck(this)"><div class="check-box">✓</div><span>Quad stretch × 40 sec each side</span></li>
+        <li onclick="toggleCheck(this)"><div class="check-box">✓</div><span>Hip flexor lunge × 40 sec each side</span></li>
+        <li onclick="toggleCheck(this)"><div class="check-box">✓</div><span>Hamstring seated stretch × 40 sec each</span></li>
+        <li onclick="toggleCheck(this)"><div class="check-box">✓</div><span>Butterfly groin stretch × 45 sec</span></li>
+        <li onclick="toggleCheck(this)"><div class="check-box">✓</div><span>Figure-4 glute stretch × 40 sec each</span></li>
+        <li onclick="toggleCheck(this)"><div class="check-box">✓</div><span>Doorway chest stretch × 40 sec each side</span></li>
+        <li onclick="toggleCheck(this)"><div class="check-box">✓</div><span>Cross-body shoulder stretch × 30 sec each</span></li>
+        <li onclick="toggleCheck(this)"><div class="check-box">✓</div><span>Thoracic extension × 45 sec</span></li>
+        <li onclick="toggleCheck(this)"><div class="check-box">✓</div><span>Downward Dog × 45 sec × 2</span></li>
+        <li onclick="toggleCheck(this)"><div class="check-box">✓</div><span>Spinal twist × 45 sec each side</span></li>
+        <li onclick="toggleCheck(this)"><div class="check-box">✓</div><span>Calf stretches × 40 sec × 2 positions</span></li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-header"><div class="card-icon green">😴</div><h4>Sleep Protocol — Non-Negotiable</h4></div>
+      <p><strong>Target: 9–10 hours every night.</strong> Growth hormone is released during deep sleep — this is literally when your muscles grow. A 15-year-old training this hard NEEDS 9+ hours.</p>
+      <p><strong>Sleep hygiene:</strong> No screens 30 min before bed. Room cool and dark. Same bed time every night. Protein meal 1 hour before sleep (Greek yogurt, cottage cheese, or casein shake) provides amino acids for overnight muscle repair.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== MOBILITY ==================== -->
+<div id="panel-mobility" class="panel">
+  <div class="hero">
+    <div class="hero-eyebrow">Injury Prevention</div>
+    <h2>Mobility &<br><span>Recovery</span></h2>
+    <p>Your longevity as an athlete depends on recovery quality. These routines prevent the injuries that end promising careers before they start.</p>
+  </div>
+  <div class="section-head"><div class="eyebrow">Foam Rolling</div><h3>Recovery Protocols</h3></div>
+  <div class="content-zone">
+    <div class="card">
+      <div class="card-header"><div class="card-icon green">🔄</div><h4>Foam Rolling Sequence (10 min — daily if possible)</h4></div>
+      <div class="table-wrap" style="margin-bottom:0">
+        <table>
+          <thead><tr><th>Area</th><th>Duration</th><th>Technique</th></tr></thead>
+          <tbody>
+            <tr><td>Thoracic spine (upper back)</td><td>60–90 sec</td><td>Arms crossed on chest, roll slowly T1–T10, pause on tight spots</td></tr>
+            <tr><td>Lats (side lying)</td><td>45 sec each</td><td>Arm overhead, roll from armpit to mid-back</td></tr>
+            <tr><td>IT Band (outer thigh)</td><td>60 sec each</td><td>Side lying, roll outer leg from hip to knee, avoid the knee joint</td></tr>
+            <tr><td>Quadriceps (front thigh)</td><td>60 sec each</td><td>Face down, roll above knee to hip crease slowly</td></tr>
+            <tr><td>Hamstrings</td><td>45 sec each</td><td>Seated on roller, cross one leg for pressure, roll glute crease to knee</td></tr>
+            <tr><td>Glutes</td><td>45 sec each</td><td>Seated, lean to one side, roll the glute complex. Crosses legs increases pressure</td></tr>
+            <tr><td>Calves</td><td>45 sec each</td><td>Stack legs for pressure. Point and flex foot while rolling for deeper release</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card mt-16">
+      <div class="card-header"><div class="card-icon red">🧊</div><h4>Active Recovery Strategies</h4></div>
+      <p><strong>Cold Water Exposure:</strong> After heavy sessions (Legs A, Legs B), 3 minutes cold shower or contrast shower (1 min hot, 30 sec cold × 5). Reduces inflammation and accelerates muscle recovery.</p>
+      <p><strong>Sunday Active Recovery:</strong> 20-minute easy walk or swim. Light mobility work. Keep heart rate below 120bpm. This is not a rest day where you lie on the sofa — move gently to flush lactic acid.</p>
+      <p><strong>Epsom Salt Bath:</strong> Once weekly (Saturday evening after field session). 20 minutes with 500g Epsom salt. Magnesium absorption reduces muscle soreness.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== NUTRITION ==================== -->
+<div id="panel-nutrition" class="panel">
+  <div class="hero">
+    <div class="hero-eyebrow">Fuelling Performance</div>
+    <h2>Nutrition<br><span>System</span></h2>
+    <p>Your targets are well-calibrated. 3,500 kcal with 240g protein is appropriate for an 80kg, 15-year-old training 6 days per week with lean mass gain goals.</p>
+  </div>
+  <div class="section-head"><div class="eyebrow">Macros</div><h3>Daily Nutrition Targets</h3></div>
+  <div class="content-zone">
+    <div class="grid-4">
+      <div class="bench-card"><div class="age">Daily Calories</div><div class="metric">3,500</div><div class="desc">kcal/day</div></div>
+      <div class="bench-card"><div class="age">Protein</div><div class="metric">240g</div><div class="desc">3g per kg bodyweight</div></div>
+      <div class="bench-card"><div class="age">Carbohydrates</div><div class="metric">400g</div><div class="desc">Primary fuel source</div></div>
+      <div class="bench-card"><div class="age">Fats</div><div class="metric">110g</div><div class="desc">Hormone production</div></div>
+    </div>
+
+    <div class="card mt-16">
+      <div class="card-header"><div class="card-icon gold">💧</div><h4>Hydration & Supplement Protocol</h4></div>
+      <p><strong>Water:</strong> Minimum 3L daily. On training days, 4L. Dehydration of even 2% reduces sprint performance measurably.</p>
+      <p><strong>Key Supplements (for a 15-year-old):</strong></p>
+      <div class="table-wrap" style="margin-bottom:0">
+        <table>
+          <thead><tr><th>Supplement</th><th>Dose</th><th>Timing</th><th>Purpose</th></tr></thead>
+          <tbody>
+            <tr><td>Creatine Monohydrate</td><td>5g daily</td><td>Any time with water</td><td>Strength, power, muscle mass — most researched and safe supplement</td></tr>
+            <tr><td>Vitamin D3</td><td>2,000 IU daily</td><td>With breakfast</td><td>Devon has limited sunshine — D3 deficiency is common. Crucial for bone and muscle health</td></tr>
+            <tr><td>Omega-3 Fish Oil</td><td>2–3g daily</td><td>With meals</td><td>Anti-inflammatory, joint health, brain function</td></tr>
+            <tr><td>Whey Protein</td><td>As needed to hit 240g</td><td>Post-workout</td><td>Convenient protein source to fill gaps in dietary protein</td></tr>
+            <tr><td>Magnesium Glycinate</td><td>300mg</td><td>Before bed</td><td>Sleep quality, muscle recovery, reduces cramping</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header"><div class="card-icon red">⏰</div><h4>Nutrient Timing Strategy</h4></div>
+      <div class="table-wrap" style="margin-bottom:0">
+        <table>
+          <thead><tr><th>Timing</th><th>What to Eat</th><th>Why</th></tr></thead>
+          <tbody>
+            <tr><td>On waking</td><td>500ml water immediately</td><td>Rehydrate after 8–10 hours fast</td></tr>
+            <tr><td>Pre-workout (90 min before)</td><td>Oats or rice + protein source</td><td>Glycogen loading — fuel for training</td></tr>
+            <tr><td>During workout</td><td>Sip water continuously</td><td>Hydration maintenance</td></tr>
+            <tr><td>Post-workout (within 30 min)</td><td>Whey shake + banana or rice cakes</td><td>Muscle protein synthesis window</td></tr>
+            <tr><td>Before bed (60 min)</td><td>Greek yogurt or casein protein</td><td>Slow-release protein for overnight muscle repair</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== MEALS ==================== -->
+<div id="panel-meals" class="panel">
+  <div class="hero">
+    <div class="hero-eyebrow">Fuel for Performance</div>
+    <h2>Complete<br><span>Meal Plans</span></h2>
+    <p>10 breakfasts, 15 lunches, 15 dinners, 15 snacks — all with exact macros. Chicken, beef, lamb, turkey, eggs, rice, pasta, potatoes, oats, Greek yogurt.</p>
+  </div>
+  <div class="section-head"><div class="eyebrow">Breakfasts</div><h3>10 High-Protein Breakfasts</h3></div>
+  <div class="content-zone">
+
+    <div class="meal-card">
+      <div class="collapsible-head" onclick="toggleCollapse(this)">
+        <h5>B1 — Power Oat Bowl</h5><i class="collapsible-arrow">▼</i>
+      </div>
+      <div class="macro-strip">
+        <div class="macro-chip"><span class="mv">650</span><span class="ml">KCAL</span></div>
+        <div class="macro-chip"><span class="mv">45g</span><span class="ml">PROTEIN</span></div>
+        <div class="macro-chip"><span class="mv">85g</span><span class="ml">CARBS</span></div>
+        <div class="macro-chip"><span class="mv">18g</span><span class="ml">FAT</span></div>
+      </div>
+      <div class="collapsible-content">
+        <p style="font-size:13px;color:var(--text-muted);margin-bottom:10px"><strong>Ingredients:</strong></p>
+        <ul class="ingredient-list">
+          <li>100g rolled oats</li>
+          <li>300ml whole milk</li>
+          <li>30g whey protein powder (vanilla)</li>
+          <li>1 banana (sliced)</li>
+          <li>20g peanut butter</li>
+          <li>100g Greek yogurt (full-fat)</li>
+          <li>Drizzle of honey</li>
+        </ul>
+        <p style="font-size:13px;color:var(--text-muted);margin-top:12px;margin-bottom:8px"><strong>Method:</strong></p>
+        <ol class="steps-list">
+          <li>Cook oats in milk on hob for 5 minutes, stirring continuously, until thick.</li>
+          <li>Remove from heat. Stir in whey protein powder until fully dissolved.</li>
+          <li>Pour into bowl. Top with sliced banana and peanut butter.</li>
+          <li>Add Greek yogurt on the side or on top. Drizzle honey.</li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="meal-card">
+      <div class="collapsible-head" onclick="toggleCollapse(this)">
+        <h5>B2 — Scrambled Egg & Bagel Powerstack</h5><i class="collapsible-arrow">▼</i>
+      </div>
+      <div class="macro-strip">
+        <div class="macro-chip"><span class="mv">700</span><span class="ml">KCAL</span></div>
+        <div class="macro-chip"><span class="mv">48g</span><span class="ml">PROTEIN</span></div>
+        <div class="macro-chip"><span class="mv">72g</span><span class="ml">CARBS</span></div>
+        <div class="macro-chip"><span class="mv">22g</span><span class="ml">FAT</span></div>
+      </div>
+      <div class="collapsible-content">
+        <ul class="ingredient-list">
+          <li>4 large eggs</li>
+          <li>100ml whole milk</li>
+          <li>2 plain bagels</li>
+          <li>50g cheddar cheese (grated)</li>
+          <li>3 slices smoked salmon or turkey breast (60g)</li>
+          <li>Butter for cooking</li>
+          <li>Salt and pepper</li>
+        </ul>
+        <ol class="steps-list">
+          <li>Whisk eggs with milk, salt and pepper.</li>
+          <li>Melt butter in non-stick pan on low heat. Add egg mixture.</li>
+          <li>Stir slowly with spatula continuously — remove from heat while still slightly wet.</li>
+          <li>Toast bagels. Top with scrambled eggs, cheese (melts on hot eggs), and smoked salmon or turkey.</li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="meal-card">
+      <div class="collapsible-head" onclick="toggleCollapse(this)">
+        <h5>B3 — Greek Yogurt Protein Bowl</h5><i class="collapsible-arrow">▼</i>
+      </div>
+      <div class="macro-strip">
+        <div class="macro-chip"><span class="mv">580</span><span class="ml">KCAL</span></div>
+        <div class="macro-chip"><span class="mv">52g</span><span class="ml">PROTEIN</span></div>
+        <div class="macro-chip"><span class="mv">68g</span><span class="ml">CARBS</span></div>
+        <div class="macro-chip"><span class="mv">12g</span><span class="ml">FAT</span></div>
+      </div>
+      <div class="collapsible-content">
+        <ul class="ingredient-list">
+          <li>400g full-fat Greek yogurt</li>
+          <li>30g whey protein (mix in)</li>
+          <li>80g granola</li>
+          <li>1 banana</li>
+          <li>50g blueberries or strawberries</li>
+          <li>15g honey</li>
+        </ul>
+        <ol class="steps-list">
+          <li>Mix whey protein into Greek yogurt until smooth.</li>
+          <li>Layer in bowl: yogurt base, granola, sliced banana and berries.</li>
+          <li>Drizzle honey on top. Serve immediately (granola softens if left).</li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="meal-card">
+      <div class="collapsible-head" onclick="toggleCollapse(this)">
+        <h5>B4 — Full English Athlete Plate</h5><i class="collapsible-arrow">▼</i>
+      </div>
+      <div class="macro-strip">
+        <div class="macro-chip"><span class="mv">780</span><span class="ml">KCAL</span></div>
+        <div class="macro-chip"><span class="mv">55g</span><span class="ml">PROTEIN</span></div>
+        <div class="macro-chip"><span class="mv">60g</span><span class="ml">CARBS</span></div>
+        <div class="macro-chip"><span class="mv">30g</span><span class="ml">FAT</span></div>
+      </div>
+      <div class="collapsible-content">
+        <ul class="ingredient-list">
+          <li>3 large eggs (scrambled or fried)</li>
+          <li>150g turkey sausages (2–3 links)</li>
+          <li>3 rashers back bacon (lean)</li>
+          <li>200g baked beans</li>
+          <li>2 slices wholegrain toast</li>
+          <li>100g cherry tomatoes (grilled)</li>
+        </ul>
+        <ol class="steps-list">
+          <li>Grill turkey sausages and bacon for 12 minutes, turning halfway.</li>
+          <li>Fry or scramble eggs in light oil.</li>
+          <li>Heat baked beans. Grill cherry tomatoes 5 min.</li>
+          <li>Toast bread. Plate everything together. High volume — this keeps you full until lunch.</li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="meal-card">
+      <div class="collapsible-head" onclick="toggleCollapse(this)">
+        <h5>B5 — Overnight Oats (prep night before)</h5><i class="collapsible-arrow">▼</i>
+      </div>
+      <div class="macro-strip">
+        <div class="macro-chip"><span class="mv">620</span><span class="ml">KCAL</span></div>
+        <div class="macro-chip"><span class="mv">40g</span><span class="ml">PROTEIN</span></div>
+        <div class="macro-chip"><span class="mv">80g</span><span class="ml">CARBS</span></div>
+        <div class="macro-chip"><span class="mv">14g</span><span class="ml">FAT</span></div>
+      </div>
+      <div class="collapsible-content">
+        <ul class="ingredient-list">
+          <li>100g rolled oats</li>
+          <li>250ml whole milk</li>
+          <li>150g Greek yogurt</li>
+          <li>30g whey protein</li>
+          <li>1 tbsp chia seeds</li>
+          <li>1 banana + toppings of choice</li>
+        </ul>
+        <ol class="steps-list">
+          <li>The night before: combine oats, milk, yogurt, whey protein and chia seeds in a jar or Tupperware.</li>
+          <li>Stir well until protein powder is dissolved. Seal and refrigerate overnight.</li>
+          <li>In morning, stir again (thickened overnight). Top with banana and any additional fruit or honey.</li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="meal-card">
+      <div class="collapsible-head" onclick="toggleCollapse(this)">
+        <h5>B6 — Protein Pancakes</h5><i class="collapsible-arrow">▼</i>
+      </div>
+      <div class="macro-strip">
+        <div class="macro-chip"><span class="mv">660</span><span class="ml">KCAL</span></div>
+        <div class="macro-chip"><span class="mv">50g</span><span class="ml">PROTEIN</span></div>
+        <div class="macro-chip"><span class="mv">75g</span><span class="ml">CARBS</span></div>
+        <div class="macro-chip"><span class="mv">16g</span><span class="ml">FAT</span></div>
+      </div>
+      <div class="collapsible-content">
+        <ul class="ingredient-list">
+          <li>100g oats (blended to flour)</li>
+          <li>60g whey protein (any flavour)</li>
+          <li>2 eggs</li>
+          <li>150ml milk</li>
+          <li>1 tsp baking powder</li>
+          <li>100g Greek yogurt + berries for topping</li>
+          <li>Maple syrup or honey</li>
+        </ul>
+        <ol class="steps-list">
+          <li>Blend oats into powder. Mix with protein, baking powder.</li>
+          <li>Whisk eggs with milk. Combine wet and dry until smooth batter forms.</li>
+          <li>Cook on medium heat, non-stick pan with light spray oil. 2 min each side per pancake.</li>
+          <li>Stack 4–5 pancakes. Top with Greek yogurt and berries. Drizzle syrup.</li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="meal-card">
+      <div class="collapsible-head" onclick="toggleCollapse(this)">
+        <h5>B7 — Egg White Omelette + Bagel</h5><i class="collapsible-arrow">▼</i>
+      </div>
+      <div class="macro-strip">
+        <div class="macro-chip"><span class="mv">590</span><span class="ml">KCAL</span></div>
+        <div class="macro-chip"><span class="mv">55g</span><span class="ml">PROTEIN</span></div>
+        <div class="macro-chip"><span class="mv">65g</span><span class="ml">CARBS</span></div>
+        <div class="macro-chip"><span class="mv">12g</span><span class="ml">FAT</span></div>
+      </div>
+      <div class="collapsible-content">
+        <ul class="ingredient-list">
+          <li>4 eggs (2 whole + 2 whites)</li>
+          <li>80g lean chicken breast (leftover, chopped)</li>
+          <li>30g cheddar cheese</li>
+          <li>1 bagel</li>
+          <li>Handful spinach</li>
+          <li>Salt, pepper, mixed herbs</li>
+        </ul>
+        <ol class="steps-list">
+          <li>Whisk eggs and whites together with seasoning.</li>
+          <li>Fry in non-stick pan. When setting, add chicken, cheese, spinach to one half.</li>
+          <li>Fold omelette. Cook 1 min more. Serve with toasted bagel.</li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="meal-card">
+      <div class="collapsible-head" onclick="toggleCollapse(this)">
+        <h5>B8 — High-Carb Pre-Session Porridge</h5><i class="collapsible-arrow">▼</i>
+      </div>
+      <div class="macro-strip">
+        <div class="macro-chip"><span class="mv">700</span><span class="ml">KCAL</span></div>
+        <div class="macro-chip"><span class="mv">38g</span><span class="ml">PROTEIN</span></div>
+        <div class="macro-chip"><span class="mv">110g</span><span class="ml">CARBS</span></div>
+        <div class="macro-chip"><span class="mv">15g</span><span class="ml">FAT</span></div>
+      </div>
+      <div class="collapsible-content">
+        <ul class="ingredient-list">
+          <li>120g rolled oats</li>
+          <li>350ml whole milk</li>
+          <li>2 tbsp golden syrup or maple syrup</li>
+          <li>30g whey protein</li>
+          <li>1 large banana</li>
+          <li>30g raisins</li>
+        </ul>
+        <ol class="steps-list">
+          <li>Cook oats in milk until thick (5 min). Stir frequently.</li>
+          <li>Off heat, add whey protein and golden syrup — stir through.</li>
+          <li>Top with banana and raisins. Eat 90 min before any session.</li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="meal-card">
+      <div class="collapsible-head" onclick="toggleCollapse(this)">
+        <h5>B9 — Cottage Cheese Toast Stack</h5><i class="collapsible-arrow">▼</i>
+      </div>
+      <div class="macro-strip">
+        <div class="macro-chip"><span class="mv">540</span><span class="ml">KCAL</span></div>
+        <div class="macro-chip"><span class="mv">45g</span><span class="ml">PROTEIN</span></div>
+        <div class="macro-chip"><span class="mv">55g</span><span class="ml">CARBS</span></div>
+        <div class="macro-chip"><span class="mv">12g</span><span class="ml">FAT</span></div>
+      </div>
+      <div class="collapsible-content">
+        <ul class="ingredient-list">
+          <li>4 slices wholegrain bread</li>
+          <li>250g low-fat cottage cheese</li>
+          <li>3 eggs (fried or poached)</li>
+          <li>Handful cherry tomatoes (halved)</li>
+          <li>Black pepper + paprika</li>
+          <li>Optional: hot sauce</li>
+        </ul>
+        <ol class="steps-list">
+          <li>Toast bread. Spread cottage cheese generously on each slice.</li>
+          <li>Fry or poach eggs to preference.</li>
+          <li>Top toast with eggs, cherry tomatoes, black pepper and paprika. Add hot sauce if desired.</li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="meal-card">
+      <div class="collapsible-head" onclick="toggleCollapse(this)">
+        <h5>B10 — Chicken & Egg Rice Bowl (batch cooked)</h5><i class="collapsible-arrow">▼</i>
+      </div>
+      <div class="macro-strip">
+        <div class="macro-chip"><span class="mv">720</span><span class="ml">KCAL</span></div>
+        <div class="macro-chip"><span class="mv">58g</span><span class="ml">PROTEIN</span></div>
+        <div class="macro-chip"><span class="mv">80g</span><span class="ml">CARBS</span></div>
+        <div class="macro-chip"><span class="mv">18g</span><span class="ml">FAT</span></div>
+      </div>
+      <div class="collapsible-content">
+        <ul class="ingredient-list">
+          <li>180g cooked white rice (from previous night's batch)</li>
+          <li>150g cooked chicken breast (sliced)</li>
+          <li>2 eggs (scrambled)</li>
+          <li>1 tbsp soy sauce</li>
+          <li>1 tsp sesame oil</li>
+          <li>Frozen mixed vegetables (100g — microwave 2 min)</li>
+        </ul>
+        <ol class="steps-list">
+          <li>Heat rice and vegetables in pan with sesame oil.</li>
+          <li>Push to side — scramble eggs in same pan.</li>
+          <li>Add chicken, soy sauce. Stir everything together. 5-minute meal.</li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="section-head" style="padding-left:0;margin-top:32px"><div class="eyebrow">Lunches</div><h3>15 High-Protein Lunches</h3></div>
+
+    <div class="meal-card">
+      <div class="collapsible-head" onclick="toggleCollapse(this)"><h5>L1 — Chicken & Rice Meal Prep Bowl</h5><i class="collapsible-arrow">▼</i></div>
+      <div class="macro-strip">
+        <div class="macro-chip"><span class="mv">680</span><span class="ml">KCAL</span></div><div class="macro-chip"><span class="mv">52g</span><span class="ml">PROTEIN</span></div><div class="macro-chip"><span class="mv">78g</span><span class="ml">CARBS</span></div><div class="macro-chip"><span class="mv">14g</span><span class="ml">FAT</span></div>
+      </div>
+      <div class="collapsible-content">
+        <ul class="ingredient-list"><li>200g chicken breast</li><li>200g cooked white rice</li><li>100g broccoli (steamed)</li><li>50g sweetcorn</li><li>2 tbsp teriyaki sauce</li><li>1 tsp olive oil</li></ul>
+        <ol class="steps-list"><li>Season and grill chicken breast 6–7 min each side. Slice.</li><li>Cook rice per packet. Steam broccoli.</li><li>Assemble bowl, drizzle teriyaki. Batch cook 4× on Sunday.</li></ol>
+      </div>
+    </div>
+
+    <div class="meal-card">
+      <div class="collapsible-head" onclick="toggleCollapse(this)"><h5>L2 — Beef Mince Bolognese & Pasta</h5><i class="collapsible-arrow">▼</i></div>
+      <div class="macro-strip">
+        <div class="macro-chip"><span class="mv">750</span><span class="ml">KCAL</span></div><div class="macro-chip"><span class="mv">55g</span><span class="ml">PROTEIN</span></div><div class="macro-chip"><span class="mv">85g</span><span class="ml">CARBS</span></div><div class="macro-chip"><span class="mv">20g</span><span class="ml">FAT</span></div>
+      </div>
+      <div class="collapsible-content">
+        <ul class="ingredient-list"><li>150g lean beef mince (5% fat)</li><li>200g penne pasta (dry weight 90g)</li><li>150g passata</li><li>1 onion, 1 garlic clove</li><li>1 tbsp olive oil</li><li>Mixed herbs, salt, pepper</li><li>30g parmesan grated</li></ul>
+        <ol class="steps-list"><li>Fry onion and garlic in oil until soft. Add mince — brown 5 min.</li><li>Add passata and herbs. Simmer 15 min. Season well.</li><li>Boil pasta per packet. Combine. Top with parmesan.</li></ol>
+      </div>
+    </div>
+
+    <div class="meal-card">
+      <div class="collapsible-head" onclick="toggleCollapse(this)"><h5>L3 — Turkey Mince Stuffed Jacket Potato</h5><i class="collapsible-arrow">▼</i></div>
+      <div class="macro-strip">
+        <div class="macro-chip"><span class="mv">640</span><span class="ml">KCAL</span></div><div class="macro-chip"><span class="mv">48g</span><span class="ml">PROTEIN</span></div><div class="macro-chip"><span class="mv">72g</span><span class="ml">CARBS</span></div><div class="macro-chip"><span class="mv">15g</span><span class="ml">FAT</span></div>
+      </div>
+      <div class="collapsible-content">
+        <ul class="ingredient-list"><li>1 large baking potato (250g)</li><li>150g turkey mince</li><li>100g baked beans</li><li>40g cheddar cheese</li><li>1 tsp mixed spice / paprika</li><li>Salt, pepper</li></ul>
+        <ol class="steps-list"><li>Microwave potato 8–10 min or bake 1 hour at 200°C.</li><li>Fry turkey mince with spices until cooked through.</li><li>Heat baked beans. Split potato, top with mince, beans, cheese. Grill 3 min to melt.</li></ol>
+      </div>
+    </div>
+
+    <div class="meal-card">
+      <div class="collapsible-head" onclick="toggleCollapse(this)"><h5>L4 — Greek Chicken Wraps × 2</h5><i class="collapsible-arrow">▼</i></div>
+      <div class="macro-strip">
+        <div class="macro-chip"><span class="mv">720</span><span class="ml">KCAL</span></div><div class="macro-chip"><span class="mv">56g</span><span class="ml">PROTEIN</span></div><div class="macro-chip"><span class="mv">70g</span><span class="ml">CARBS</span></div><div class="macro-chip"><span class="mv">20g</span><span class="ml">FAT</span></div>
+      </div>
+      <div class="collapsible-content">
+        <ul class="ingredient-list"><li>2 large tortilla wraps</li><li>180g grilled chicken breast (sliced)</li><li>100g Greek yogurt (as tzatziki base)</li><li>¼ cucumber (diced)</li><li>½ bag lettuce</li><li>50g feta cheese</li><li>Lemon juice, garlic, dill for tzatziki</li></ul>
+        <ol class="steps-list"><li>Make quick tzatziki: mix yogurt with diced cucumber, lemon, garlic, dill.</li><li>Warm wraps. Layer with lettuce, chicken, feta, tzatziki.</li><li>Roll tightly and cut in half. Pack in foil for on-the-go.</li></ol>
+      </div>
+    </div>
+
+    <div class="meal-card">
+      <div class="collapsible-head" onclick="toggleCollapse(this)"><h5>L5 — Lamb Mince Flatbread Bowl</h5><i class="collapsible-arrow">▼</i></div>
+      <div class="macro-strip">
+        <div class="macro-chip"><span class="mv">700</span><span class="ml">KCAL</span></div><div class="macro-chip"><span class="mv">46g</span><span class="ml">PROTEIN</span></div><div class="macro-chip"><span class="mv">68g</span><span class="ml">CARBS</span></div><div class="macro-chip"><span class="mv">24g</span><span class="ml">FAT</span></div>
+      </div>
+      <div class="collapsible-content">
+        <ul class="ingredient-list"><li>150g lamb mince</li><li>2 pitta breads or flatbreads</li><li>100g Greek yogurt</li><li>½ red onion (sliced)</li><li>Cumin, coriander, garlic, salt</li><li>Handful salad leaves</li><li>Chilli flakes</li></ul>
+        <ol class="steps-list"><li>Brown lamb mince with spices (cumin, coriander, garlic). Cook 8 min.</li><li>Warm pittas. Build bowl: salad, lamb, red onion, yogurt on the side.</li><li>Season with chilli flakes and lemon juice.</li></ol>
+      </div>
+    </div>
+
+    <div class="meal-card">
+      <div class="collapsible-head" onclick="toggleCollapse(this)"><h5>L6 — High-Protein Egg Fried Rice</h5><i class="collapsible-arrow">▼</i></div>
+      <div class="macro-strip">
+        <div class="macro-chip"><span class="mv">650</span><span class="ml">KCAL</span></div><div class="macro-chip"><span class="mv">42g</span><span class="ml">PROTEIN</span></div><div class="macro-chip"><span class="mv">80g</span><span class="ml">CARBS</span></div><div class="macro-chip"><span class="mv">16g</span><span class="ml">FAT</span></div>
+      </div>
+      <div class="collapsible-content">
+        <ul class="ingredient-list"><li>200g cooked rice (leftover)</li><li>4 eggs</li><li>120g cooked chicken breast (diced)</li><li>100g frozen peas</li><li>2 tbsp soy sauce</li><li>1 tsp sesame oil</li><li>Spring onions, garlic, ginger</li></ul>
+        <ol class="steps-list"><li>Fry garlic and ginger in sesame oil 1 min. Add rice — fry 3 min until crispy.</li><li>Push to side — scramble eggs in pan. Mix through rice.</li><li>Add chicken, peas, soy sauce, spring onions. Toss everything. Serve hot.</li></ol>
+      </div>
+    </div>
+
+    <div class="meal-card">
+      <div class="collapsible-head" onclick="toggleCollapse(this)"><h5>L7 — Chicken Pasta Salad (cold — batch-friendly)</h5><i class="collapsible-arrow">▼</i></div>
+      <div class="macro-strip">
+        <div class="macro-chip"><span class="mv">680</span><span class="ml">KCAL</span></div><div class="macro-chip"><span class="mv">50g</span><span class="ml">PROTEIN</span></div><div class="macro-chip"><span class="mv">75g</span><span class="ml">CARBS</span></div><div class="macro-chip"><span class="mv">16g</span><span class="ml">FAT</span></div>
+      </div>
+      <div class="collapsible-content">
+        <ul class="ingredient-list"><li>90g pasta (dry) — cooked and cooled</li><li>180g cooked chicken breast (cubed)</li><li>3 tbsp light mayo</li><li>50g sweetcorn</li><li>½ red pepper (diced)</li><li>Handful spinach or rocket</li><li>Lemon juice, salt, pepper</li></ul>
+        <ol class="steps-list"><li>Cook pasta, rinse cold water, drain.</li><li>Mix mayo with lemon juice. Combine pasta, chicken, sweetcorn, pepper.</li><li>Toss with dressing. Store in fridge up to 3 days. Perfect for post-training.</li></ol>
+      </div>
+    </div>
+
+    <div class="meal-card">
+      <div class="collapsible-head" onclick="toggleCollapse(this)"><h5>L8 — Beef Mince Chilli with Rice</h5><i class="collapsible-arrow">▼</i></div>
+      <div class="macro-strip">
+        <div class="macro-chip"><span class="mv">720</span><span class="ml">KCAL</span></div><div class="macro-chip"><span class="mv">54g</span><span class="ml">PROTEIN</span></div><div class="macro-chip"><span class="mv">75g</span><span class="ml">CARBS</span></div><div class="macro-chip"><span class="mv">18g</span><span class="ml">FAT</span></div>
+      </div>
+      <div class="collapsible-content">
+        <ul class="ingredient-list"><li>150g lean beef mince</li><li>200g cooked basmati rice</li><li>1 tin kidney beans (drained)</li><li>1 tin chopped tomatoes</li><li>Chilli powder, cumin, garlic, paprika</li><li>1 onion</li><li>40g cheddar (grated)</li></ul>
+        <ol class="steps-list"><li>Batch cook: fry onion, add mince, brown 5 min.</li><li>Add spices, tomatoes, kidney beans. Simmer 25 min.</li><li>Serve over rice. Top with cheese. Makes 4 portions — freeze 3.</li></ol>
+      </div>
+    </div>
+
+    <div class="meal-card">
+      <div class="collapsible-head" onclick="toggleCollapse(this)"><h5>L9 — Turkey Mince Bagel Burger</h5><i class="collapsible-arrow">▼</i></div>
+      <div class="macro-strip">
+        <div class="macro-chip"><span class="mv">660</span><span class="ml">KCAL</span></div><div class="macro-chip"><span class="mv">52g</span><span class="ml">PROTEIN</span></div><div class="macro-chip"><span class="mv">60g</span><span class="ml">CARBS</span></div><div class="macro-chip"><span class="mv">20g</span><span class="ml">FAT</span></div>
+      </div>
+      <div class="collapsible-content">
+        <ul class="ingredient-list"><li>200g turkey mince</li><li>1 egg yolk (to bind)</li><li>Garlic powder, paprika, salt, pepper</li><li>2 bagels</li><li>40g cheddar</li><li>Lettuce, tomato, red onion</li><li>Greek yogurt + hot sauce = athlete's "special sauce"</li></ul>
+        <ol class="steps-list"><li>Mix turkey mince with egg yolk and spices. Form 2 patties.</li><li>Grill or pan-fry 5–6 min each side until cooked through.</li><li>Slice bagels, add cheese on top of patty while hot to melt. Build burger. Serve immediately.</li></ol>
+      </div>
+    </div>
+
+    <div class="meal-card">
+      <div class="collapsible-head" onclick="toggleCollapse(this)"><h5>L10 — Grilled Chicken & Sweet Potato Bowl</h5><i class="collapsible-arrow">▼</i></div>
+      <div class="macro-strip">
+        <div class="macro-chip"><span class="mv">620</span><span class="ml">KCAL</span></div><div class="macro-chip"><span class="mv">46g</span><span class="ml">PROTEIN</span></div><div class="macro-chip"><span class="mv">70g</span><span class="ml">CARBS</span></div><div class="macro-chip"><span class="mv">14g</span><span class="ml">FAT</span></div>
+      </div>
+      <div class="collapsible-content">
+        <ul class="ingredient-list"><li>200g chicken breast</li><li>1 large sweet potato (200g) — cubed and roasted</li><li>100g broccoli</li><li>2 tbsp hummus</li><li>Olive oil, garlic, paprika, salt</li></ul>
+        <ol class="steps-list"><li>Roast sweet potato cubes at 200°C with olive oil and paprika — 25 min.</li><li>Season and grill chicken. Steam broccoli.</li><li>Assemble bowl. Add hummus. This is an excellent post-session recovery meal.</li></ol>
+      </div>
+    </div>
+
+    <div class="meal-card">
+      <div class="collapsible-head" onclick="toggleCollapse(this)"><h5>L11 — Beef Mince Quesadillas × 2</h5><i class="collapsible-arrow">▼</i></div>
+      <div class="macro-strip">
+        <div class="macro-chip"><span class="mv">710</span><span class="ml">KCAL</span></div><div class="macro-chip"><span class="mv">50g</span><span class="ml">PROTEIN</span></div><div class="macro-chip"><span class="mv">68g</span><span class="ml">CARBS</span></div><div class="macro-chip"><span class="mv">24g</span><span class="ml">FAT</span></div>
+      </div>
+      <div class="collapsible-content">
+        <ul class="ingredient-list"><li>150g lean beef mince</li><li>2 large flour tortillas</li><li>60g cheddar/mozzarella blend</li><li>50g sweetcorn + 50g red pepper</li><li>Cumin, chilli powder, garlic</li><li>Greek yogurt to serve</li></ul>
+        <ol class="steps-list"><li>Brown mince with spices. Add corn and pepper, cook 3 min more.</li><li>Lay tortilla in dry pan. Add mince mixture and cheese. Top with second tortilla.</li><li>Cook 2–3 min each side until golden. Cut into quarters. Serve with yogurt.</li></ol>
+      </div>
+    </div>
+
+    <div class="meal-card">
+      <div class="collapsible-head" onclick="toggleCollapse(this)"><h5>L12 — Chicken Soup & Bread Roll (recovery meal)</h5><i class="collapsible-arrow">▼</i></div>
+      <div class="macro-strip">
+        <div class="macro-chip"><span class="mv">580</span><span class="ml">KCAL</span></div><div class="macro-chip"><span class="mv">45g</span><span class="ml">PROTEIN</span></div><div class="macro-chip"><span class="mv">65g</span><span class="ml">CARBS</span></div><div class="macro-chip"><span class="mv">12g</span><span class="ml">FAT</span></div>
+      </div>
+      <div class="collapsible-content">
+        <ul class="ingredient-list"><li>150g cooked chicken (shredded)</li><li>1.5L chicken stock (low sodium)</li><li>2 carrots (diced), 2 celery sticks, 1 onion</li><li>100g small pasta or rice</li><li>1 large crusty bread roll</li><li>Salt, pepper, parsley</li></ul>
+        <ol class="steps-list"><li>Batch cook: fry onion, carrot, celery 5 min. Add stock, bring to boil.</li><li>Add chicken and pasta/rice. Simmer 15 min. Season well.</li><li>Serve with bread roll to dip. Makes 4 portions. Freezes well.</li></ol>
+      </div>
+    </div>
+
+    <div class="meal-card">
+      <div class="collapsible-head" onclick="toggleCollapse(this)"><h5>L13 — Lamb Mince Pitta Pocket with Salad</h5><i class="collapsible-arrow">▼</i></div>
+      <div class="macro-strip">
+        <div class="macro-chip"><span class="mv">650</span><span class="ml">KCAL</span></div><div class="macro-chip"><span class="mv">44g</span><span class="ml">PROTEIN</span></div><div class="macro-chip"><span class="mv">60g</span><span class="ml">CARBS</span></div><div class="macro-chip"><span class="ml">FAT</span><span class="mv">22g</span></div>
+      </div>
+      <div class="collapsible-content">
+        <ul class="ingredient-list"><li>150g lamb mince</li><li>2 pittas</li><li>100g Greek yogurt</li><li>½ cucumber</li><li>Garlic, cumin, coriander, mint sauce</li><li>Mixed salad leaves</li></ul>
+        <ol class="steps-list"><li>Fry lamb mince with spices. Drain excess fat.</li><li>Warm pittas. Mix yogurt with cucumber and mint for tzatziki.</li><li>Fill pittas with mince, salad, tzatziki. Eat immediately.</li></ol>
+      </div>
+    </div>
+
+    <div class="meal-card">
+      <div class="collapsible-head" onclick="toggleCollapse(this)"><h5>L14 — High Protein Tuna Pasta Bake</h5><i class="collapsible-arrow">▼</i></div>
+      <div class="macro-strip">
+        <div class="macro-chip"><span class="mv">680</span><span class="ml">KCAL</span></div><div class="macro-chip"><span class="mv">55g</span><span class="ml">PROTEIN</span></div><div class="macro-chip"><span class="mv">72g</span><span class="ml">CARBS</span></div><div class="macro-chip"><span class="mv">16g</span><span class="ml">FAT</span></div>
+      </div>
+      <div class="collapsible-content">
+        <ul class="ingredient-list"><li>90g pasta (dry)</li><li>2 tins tuna in water (drained)</li><li>200ml low-fat crème fraîche or light cream</li><li>60g cheddar (grated)</li><li>100g frozen peas</li><li>Salt, pepper, mustard</li></ul>
+        <ol class="steps-list"><li>Cook pasta. Mix with tuna, crème fraîche, peas, mustard, half the cheese.</li><li>Pour into baking dish. Top with remaining cheese.</li><li>Bake 180°C for 20 min until golden. Batch cook — 4 portions.</li></ol>
+      </div>
+    </div>
+
+    <div class="meal-card">
+      <div class="collapsible-head" onclick="toggleCollapse(this)"><h5>L15 — Chicken & Potato Post-Training Box</h5><i class="collapsible-arrow">▼</i></div>
+      <div class="macro-strip">
+        <div class="macro-chip"><span class="mv">660</span><span class="ml">KCAL</span></div><div class="macro-chip"><span class="mv">50g</span><span class="ml">PROTEIN</span></div><div class="macro-chip"><span class="mv">80g</span><span class="ml">CARBS</span></div><div class="macro-chip"><span class="mv">12g</span><span class="ml">FAT</span></div>
+      </div>
+      <div class="collapsible-content">
+        <ul class="ingredient-list"><li>200g chicken breast</li><li>300g new potatoes (or diced potato)</li><li>1 tbsp olive oil</li><li>Rosemary, garlic, salt</li><li>80g frozen peas or green beans</li><li>Hot sauce or gravy (optional)</li></ul>
+        <ol class="steps-list"><li>Boil or roast potatoes with oil, garlic, rosemary until golden.</li><li>Grill or bake chicken 25 min at 200°C. Steam greens.</li><li>Portion into container. Perfect for taking to field sessions.</li></ol>
+      </div>
+    </div>
+
+    <div class="section-head" style="padding-left:0;margin-top:32px"><div class="eyebrow">Dinners</div><h3>15 High-Protein Dinners</h3></div>
+
+    <div class="meal-card">
+      <div class="collapsible-head" onclick="toggleCollapse(this)"><h5>D1 — Roast Chicken Thighs with Rice & Broccoli</h5><i class="collapsible-arrow">▼</i></div>
+      <div class="macro-strip"><div class="macro-chip"><span class="mv">780</span><span class="ml">KCAL</span></div><div class="macro-chip"><span class="mv">60g</span><span class="ml">PROTEIN</span></div><div class="macro-chip"><span class="mv">72g</span><span class="ml">CARBS</span></div><div class="macro-chip"><span class="mv">24g</span><span class="ml">FAT</span></div></div>
+      <div class="collapsible-content">
+        <ul class="ingredient-list"><li>300g chicken thighs (bone-in, skin-on for flavour)</li><li>200g cooked rice</li><li>200g broccoli</li><li>2 tbsp soy sauce, garlic, ginger, honey</li><li>Sesame seeds</li></ul>
+        <ol class="steps-list"><li>Mix soy, honey, garlic, ginger as marinade. Coat chicken — marinate 30+ min.</li><li>Roast chicken 200°C for 35–40 min until skin is crispy and juices run clear.</li><li>Steam broccoli. Serve over rice. Spoon pan juices over everything.</li></ol>
+      </div>
+    </div>
+
+    <div class="meal-card">
+      <div class="collapsible-head" onclick="toggleCollapse(this)"><h5>D2 — Beef Mince Shepherd's Pie (athlete version)</h5><i class="collapsible-arrow">▼</i></div>
+      <div class="macro-strip"><div class="macro-chip"><span class="mv">820</span><span class="ml">KCAL</span></div><div class="macro-chip"><span class="mv">55g</span><span class="ml">PROTEIN</span></div><div class="macro-chip"><span class="mv">85g</span><span class="ml">CARBS</span></div><div class="macro-chip"><span class="mv">22g</span><span class="ml">FAT</span></div></div>
+      <div class="collapsible-content">
+        <ul class="ingredient-list"><li>200g lean beef mince</li><li>500g potatoes (mashed with butter + milk)</li><li>1 onion, 2 carrots</li><li>200ml beef stock</li><li>2 tbsp tomato puree</li><li>Worcestershire sauce, thyme</li><li>40g cheddar for topping</li></ul>
+        <ol class="steps-list"><li>Fry onion and carrot. Add mince, brown well. Add tomato puree, stock, Worcestershire.</li><li>Simmer 20 min. Transfer to baking dish.</li><li>Top with mashed potato. Sprinkle cheese. Bake 180°C 25 min until golden.</li></ol>
+      </div>
+    </div>
+
+    <div class="meal-card">
+      <div class="collapsible-head" onclick="toggleCollapse(this)"><h5>D3 — Lamb Mince Curry with Basmati Rice</h5><i class="collapsible-arrow">▼</i></div>
+      <div class="macro-strip"><div class="macro-chip"><span class="mv">800</span><span class="ml">KCAL</span></div><div class="macro-chip"><span class="mv">52g</span><span class="ml">PROTEIN</span></div><div class="macro-chip"><span class="mv">80g</span><span class="ml">CARBS</span></div><div class="macro-chip"><span class="mv">26g</span><span class="ml">FAT</span></div></div>
+      <div class="collapsible-content">
+        <ul class="ingredient-list"><li>200g lamb mince</li><li>200g basmati rice (cooked)</li><li>1 tin chopped tomatoes</li><li>1 tin coconut milk (light)</li><li>Curry powder, garam masala, turmeric, garlic, ginger, onion</li></ul>
+        <ol class="steps-list"><li>Fry onion, garlic, ginger with spices 3 min. Add lamb — brown well.</li><li>Add tomatoes and coconut milk. Simmer 25 min until thick.</li><li>Serve over rice. Naan bread adds extra carbs if needed. Batch makes 4–5 portions.</li></ol>
+      </div>
+    </div>
+
+    <div class="meal-card">
+      <div class="collapsible-head" onclick="toggleCollapse(this)"><h5>D4 — Chicken Stir Fry with Noodles</h5><i class="collapsible-arrow">▼</i></div>
+      <div class="macro-strip"><div class="macro-chip"><span class="mv">720</span><span class="ml">KCAL</span></div><div class="macro-chip"><span class="mv">54g</span><span class="ml">PROTEIN</span></div><div class="macro-chip"><span class="mv">78g</span><span class="ml">CARBS</span></div><div class="macro-chip"><span class="mv">18g</span><span class="ml">FAT</span></div></div>
+      <div class="collapsible-content">
+        <ul class="ingredient-list"><li>200g chicken breast (strips)</li><li>200g egg noodles (cooked)</li><li>200g stir-fry vegetables (frozen mix)</li><li>3 tbsp soy sauce, 1 tbsp oyster sauce</li><li>1 tsp sesame oil, garlic, ginger</li><li>2 eggs (scrambled in)</li></ul>
+        <ol class="steps-list"><li>High heat in wok. Fry chicken until golden — set aside.</li><li>Fry garlic, ginger, vegetables 3 min. Scramble eggs in wok.</li><li>Add noodles, chicken, sauces. Toss 2 min. Serve immediately — high heat is key.</li></ol>
+      </div>
+    </div>
+
+    <div class="meal-card">
+      <div class="collapsible-head" onclick="toggleCollapse(this)"><h5>D5 — Turkey Mince Spaghetti Bolognese</h5><i class="collapsible-arrow">▼</i></div>
+      <div class="macro-strip"><div class="macro-chip"><span class="mv">740</span><span class="ml">KCAL</span></div><div class="macro-chip"><span class="mv">58g</span><span class="ml">PROTEIN</span></div><div class="macro-chip"><span class="mv">82g</span><span class="ml">CARBS</span></div><div class="macro-chip"><span class="mv">16g</span><span class="ml">FAT</span></div></div>
+      <div class="collapsible-content">
+        <ul class="ingredient-list"><li>180g turkey mince</li><li>90g spaghetti (dry)</li><li>1 tin chopped tomatoes</li><li>1 onion, garlic, celery, carrot</li><li>150ml beef or chicken stock</li><li>Tomato puree, Italian herbs, salt, pepper</li><li>30g parmesan</li></ul>
+        <ol class="steps-list"><li>Sweat vegetables in oil 8 min. Add turkey, break up, brown 5 min.</li><li>Add tomatoes, stock, puree, herbs. Simmer 30 min low heat.</li><li>Cook spaghetti. Serve bolognese on top with parmesan. Freezes perfectly.</li></ol>
+      </div>
+    </div>
+
+    <div class="meal-card">
+      <div class="collapsible-head" onclick="toggleCollapse(this)"><h5>D6 — Chicken Breast with Roast Potatoes & Veg</h5><i class="collapsible-arrow">▼</i></div>
+      <div class="macro-strip"><div class="macro-chip"><span class="mv">760</span><span class="ml">KCAL</span></div><div class="macro-chip"><span class="mv">58g</span><span class="ml">PROTEIN</span></div><div class="macro-chip"><span class="mv">78g</span><span class="ml">CARBS</span></div><div class="macro-chip"><span class="mv">18g</span><span class="ml">FAT</span></div></div>
+      <div class="collapsible-content">
+        <ul class="ingredient-list"><li>2 chicken breasts (250g total)</li><li>300g potatoes (cut into chunks)</li><li>150g green beans + 100g carrots</li><li>2 tbsp olive oil, garlic, rosemary, paprika</li><li>Low-salt gravy (from granules)</li></ul>
+        <ol class="steps-list"><li>Toss potatoes in oil, garlic, rosemary. Roast 200°C 35 min until crispy.</li><li>Season chicken with paprika, salt. Bake or pan-fry 6–7 min each side.</li><li>Steam vegetables. Make gravy per packet. Classic athlete Sunday dinner.</li></ol>
+      </div>
+    </div>
+
+    <div class="meal-card">
+      <div class="collapsible-head" onclick="toggleCollapse(this)"><h5>D7 — Beef Mince Tacos (4 tacos)</h5><i class="collapsible-arrow">▼</i></div>
+      <div class="macro-strip"><div class="macro-chip"><span class="mv">780</span><span class="ml">KCAL</span></div><div class="macro-chip"><span class="mv">52g</span><span class="ml">PROTEIN</span></div><div class="macro-chip"><span class="mv">80g</span><span class="ml">CARBS</span></div><div class="macro-chip"><span class="mv">24g</span><span class="ml">FAT</span></div></div>
+      <div class="collapsible-content">
+        <ul class="ingredient-list"><li>200g lean beef mince</li><li>4 taco shells (hard or soft tortillas)</li><li>Taco seasoning packet or DIY: cumin + paprika + garlic + chilli + oregano</li><li>50g grated cheddar</li><li>100g Greek yogurt (sour cream substitute)</li><li>Shredded lettuce, tomato, lime</li></ul>
+        <ol class="steps-list"><li>Brown beef mince. Add taco spices and 50ml water. Simmer 5 min until sauce thick.</li><li>Warm taco shells in oven 5 min.</li><li>Build tacos: beef, cheese, lettuce, tomato, yogurt. Squeeze lime. Eat immediately.</li></ol>
+      </div>
+    </div>
+
+    <div class="meal-card">
+      <div class="collapsible-head" onclick="toggleCollapse(this)"><h5>D8 — Lamb Chops with Mashed Potato & Greens</h5><i class="collapsible-arrow">▼</i></div>
+      <div class="macro-strip"><div class="macro-chip"><span class="mv">820</span><span class="ml">KCAL</span></div><div class="macro-chip"><span class="mv">56g</span><span class="ml">PROTEIN</span></div><div class="macro-chip"><span class="mv">70g</span><span class="ml">CARBS</span></div><div class="macro-chip"><span class="mv">30g</span><span class="ml">FAT</span></div></div>
+      <div class="collapsible-content">
+        <ul class="ingredient-list"><li>2 lamb loin chops (250g)</li><li>400g potatoes (mashed)</li><li>200g broccoli or spinach</li><li>Butter, whole milk (for mash)</li><li>Garlic, rosemary, salt</li><li>Mint sauce</li></ul>
+        <ol class="steps-list"><li>Season lamb with garlic and rosemary. Pan-fry 4 min each side (medium).</li><li>Boil potatoes. Mash with butter and milk until smooth.</li><li>Steam greens. Plate up with mint sauce. This is the best post-training meal on the list.</li></ol>
+      </div>
+    </div>
+
+    <div class="meal-card">
+      <div class="collapsible-head" onclick="toggleCollapse(this)"><h5>D9 — Turkey Mince Pasta Bake</h5><i class="collapsible-arrow">▼</i></div>
+      <div class="macro-strip"><div class="macro-chip"><span class="mv">760</span><span class="ml">KCAL</span></div><div class="macro-chip"><span class="mv">58g</span><span class="ml">PROTEIN</span></div><div class="macro-chip"><span class="mv">80g</span><span class="ml">CARBS</span></div><div class="macro-chip"><span class="mv">18g</span><span class="ml">FAT</span></div></div>
+      <div class="collapsible-content">
+        <ul class="ingredient-list"><li>180g turkey mince</li><li>90g penne (dry)</li><li>1 tin chopped tomatoes + tomato puree</li><li>1 onion, garlic, peppers</li><li>70g mozzarella + 30g parmesan</li><li>Basil, oregano, salt</li></ul>
+        <ol class="steps-list"><li>Make sauce: fry onion, pepper, garlic. Add turkey, brown. Add tomatoes, herbs. Simmer 20 min.</li><li>Cook pasta. Mix with sauce. Pour into baking dish.</li><li>Top with mozzarella and parmesan. Bake 180°C 20–25 min. Batch: 4 portions.</li></ol>
+      </div>
+    </div>
+
+    <div class="meal-card">
+      <div class="collapsible-head" onclick="toggleCollapse(this)"><h5>D10 — Chicken Tikka Masala with Rice (homemade)</h5><i class="collapsible-arrow">▼</i></div>
+      <div class="macro-strip"><div class="macro-chip"><span class="mv">780</span><span class="ml">KCAL</span></div><div class="macro-chip"><span class="mv">58g</span><span class="ml">PROTEIN</span></div><div class="macro-chip"><span class="mv">82g</span><span class="ml">CARBS</span></div><div class="macro-chip"><span class="mv">20g</span><span class="ml">FAT</span></div></div>
+      <div class="collapsible-content">
+        <ul class="ingredient-list"><li>250g chicken breast (cubed)</li><li>200g basmati rice</li><li>150g Greek yogurt (marinade)</li><li>1 tin chopped tomatoes</li><li>100ml double cream (light)</li><li>Garam masala, cumin, turmeric, coriander, garlic, ginger</li></ul>
+        <ol class="steps-list"><li>Marinate chicken in yogurt and spices — minimum 1 hour, overnight ideal.</li><li>Fry marinated chicken until charred. Remove.</li><li>Make sauce: fry onion, garlic, ginger, spices. Add tomatoes, simmer 15 min. Blend smooth. Add cream and chicken. Simmer 10 min. Serve over rice.</li></ol>
+      </div>
+    </div>
+
+    <div class="meal-card">
+      <div class="collapsible-head" onclick="toggleCollapse(this)"><h5>D11 — Beef Mince & Egg Fried Potato Hash</h5><i class="collapsible-arrow">▼</i></div>
+      <div class="macro-strip"><div class="macro-chip"><span class="mv">750</span><span class="ml">KCAL</span></div><div class="macro-chip"><span class="mv">56g</span><span class="ml">PROTEIN</span></div><div class="macro-chip"><span class="mv">65g</span><span class="ml">CARBS</span></div><div class="macro-chip"><span class="mv">26g</span><span class="ml">FAT</span></div></div>
+      <div class="collapsible-content">
+        <ul class="ingredient-list"><li>180g lean beef mince</li><li>2 large eggs</li><li>300g diced potatoes (or leftover roast potatoes)</li><li>1 onion, 1 pepper</li><li>Paprika, garlic, Worcestershire sauce</li><li>40g cheddar</li></ul>
+        <ol class="steps-list"><li>Par-boil or microwave potatoes until soft. Fry in oil until crispy.</li><li>Add onion, pepper, beef mince. Fry 8 min until all cooked. Season well.</li><li>Make wells in pan, crack in eggs. Cover, cook 3 min. Top with cheese. Serve from pan.</li></ol>
+      </div>
+    </div>
+
+    <div class="meal-card">
+      <div class="collapsible-head" onclick="toggleCollapse(this)"><h5>D12 — Chicken Breast Fajitas</h5><i class="collapsible-arrow">▼</i></div>
+      <div class="macro-strip"><div class="macro-chip"><span class="mv">740</span><span class="ml">KCAL</span></div><div class="macro-chip"><span class="mv">54g</span><span class="ml">PROTEIN</span></div><div class="macro-chip"><span class="mv">78g</span><span class="ml">CARBS</span></div><div class="macro-chip"><span class="mv">18g</span><span class="ml">FAT</span></div></div>
+      <div class="collapsible-content">
+        <ul class="ingredient-list"><li>220g chicken breast (strips)</li><li>3 large flour tortillas</li><li>2 peppers (different colours, sliced)</li><li>1 red onion (sliced)</li><li>Fajita spice mix</li><li>80g Greek yogurt, 40g cheddar</li></ul>
+        <ol class="steps-list"><li>Toss chicken strips in fajita spice. Fry on HIGH heat 5–6 min until charred and cooked.</li><li>Fry peppers and onion in same pan 4 min.</li><li>Warm tortillas. Build fajitas with chicken, veg, yogurt, cheese. Roll and eat immediately.</li></ol>
+      </div>
+    </div>
+
+    <div class="meal-card">
+      <div class="collapsible-head" onclick="toggleCollapse(this)"><h5>D13 — Lamb Mince Shepherd's Pie</h5><i class="collapsible-arrow">▼</i></div>
+      <div class="macro-strip"><div class="macro-chip"><span class="mv">800</span><span class="ml">KCAL</span></div><div class="macro-chip"><span class="mv">50g</span><span class="ml">PROTEIN</span></div><div class="macro-chip"><span class="mv">82g</span><span class="ml">CARBS</span></div><div class="macro-chip"><span class="mv">28g</span><span class="ml">FAT</span></div></div>
+      <div class="collapsible-content">
+        <ul class="ingredient-list"><li>200g lamb mince</li><li>500g mashed potato</li><li>1 onion, 2 carrots, celery</li><li>Rosemary, thyme, lamb stock</li><li>Tomato puree, Worcestershire sauce</li><li>40g cheddar</li></ul>
+        <ol class="steps-list"><li>Brown lamb. Add veg, cook 5 min. Add stock, puree, sauces. Simmer 20 min.</li><li>Fill baking dish. Top with mash and cheese.</li><li>Bake 180°C 30 min. Traditional Devon comfort food — athlete version.</li></ol>
+      </div>
+    </div>
+
+    <div class="meal-card">
+      <div class="collapsible-head" onclick="toggleCollapse(this)"><h5>D14 — Grilled Salmon (or Chicken) with Sweet Potato Mash & Veg</h5><i class="collapsible-arrow">▼</i></div>
+      <div class="macro-strip"><div class="macro-chip"><span class="mv">720</span><span class="ml">KCAL</span></div><div class="macro-chip"><span class="mv">52g</span><span class="ml">PROTEIN</span></div><div class="macro-chip"><span class="mv">68g</span><span class="ml">CARBS</span></div><div class="macro-chip"><span class="mv">22g</span><span class="ml">FAT</span></div></div>
+      <div class="collapsible-content">
+        <ul class="ingredient-list"><li>220g salmon fillet (or chicken breast)</li><li>300g sweet potato</li><li>150g green beans or asparagus</li><li>Lemon, butter, garlic</li><li>Paprika, salt, pepper</li></ul>
+        <ol class="steps-list"><li>Season salmon. Pan-fry skin side down 4 min, flip 3 min (or bake 200°C 15 min).</li><li>Boil and mash sweet potato with butter and garlic.</li><li>Steam greens. Plate up. Squeeze lemon over fish. Excellent recovery dinner.</li></ol>
+      </div>
+    </div>
+
+    <div class="meal-card">
+      <div class="collapsible-head" onclick="toggleCollapse(this)"><h5>D15 — Overnight Protein Prep: Chicken Breast Batch (Sunday)</h5><i class="collapsible-arrow">▼</i></div>
+      <div class="macro-strip"><div class="macro-chip"><span class="mv">750</span><span class="ml">KCAL</span></div><div class="macro-chip"><span class="mv">68g</span><span class="ml">PROTEIN</span></div><div class="macro-chip"><span class="mv">60g</span><span class="ml">CARBS</span></div><div class="macro-chip"><span class="mv">16g</span><span class="ml">FAT</span></div></div>
+      <div class="collapsible-content">
+        <p style="font-size:13px;color:var(--text-muted);margin-bottom:8px"><strong>This is your meal prep session — cook for the week:</strong></p>
+        <ul class="ingredient-list"><li>1kg chicken breasts (4–5 breasts)</li><li>500g rice (cook all at once)</li><li>Season with variety: teriyaki, paprika-garlic, lemon-herb</li><li>Storage containers (4–5 portions)</li></ul>
+        <ol class="steps-list"><li>Bake all chicken breasts at 190°C for 25–30 min (or until 75°C internal temp).</li><li>Cook rice in bulk (1 portion = 90g dry rice).</li><li>Cool, portion into containers: 200g chicken + 200g rice per box. Refrigerate 4 days or freeze.</li><li>Add different sauces daily to vary the flavour: soy, teriyaki, hot sauce, pesto.</li></ol>
+      </div>
+    </div>
+
+    <div class="section-head" style="padding-left:0;margin-top:32px"><div class="eyebrow">Snacks</div><h3>15 High-Protein Snacks</h3></div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>#</th><th>Snack</th><th>Protein</th><th>Calories</th><th>Quick Note</th></tr></thead>
+        <tbody>
+          <tr><td>S1</td><td><strong>Greek Yogurt + Honey + Granola (200g)</strong></td><td>22g</td><td>350 kcal</td><td>Best pre-sleep snack — slow protein release</td></tr>
+          <tr><td>S2</td><td><strong>Whey Protein Shake + Banana</strong></td><td>28g</td><td>320 kcal</td><td>Instant post-workout hit</td></tr>
+          <tr><td>S3</td><td><strong>Boiled Eggs × 3 + Rice Cakes × 4</strong></td><td>24g</td><td>300 kcal</td><td>Prep night before — grab and go</td></tr>
+          <tr><td>S4</td><td><strong>Cottage Cheese (200g) + Pineapple (100g)</strong></td><td>24g</td><td>280 kcal</td><td>High casein — ideal before bed</td></tr>
+          <tr><td>S5</td><td><strong>Chicken Breast (100g cold) + Bagel thin</strong></td><td>35g</td><td>360 kcal</td><td>From meal prep box — simple and effective</td></tr>
+          <tr><td>S6</td><td><strong>Peanut Butter × 2 tbsp + 2 Rice Cakes</strong></td><td>10g</td><td>280 kcal</td><td>Calorie-dense — good when struggling to hit targets</td></tr>
+          <tr><td>S7</td><td><strong>Oat & Egg Muffin × 3 (batch baked)</strong></td><td>20g</td><td>320 kcal</td><td>Batch make 12 muffins. Freeze. Microwave 90 sec.</td></tr>
+          <tr><td>S8</td><td><strong>Whole Milk (400ml) + Protein Powder mixed</strong></td><td>36g</td><td>360 kcal</td><td>Liquid calories — easy to drink even when not hungry</td></tr>
+          <tr><td>S9</td><td><strong>Cheddar Cheese (40g) + Apple + Oatcakes × 4</strong></td><td>12g</td><td>310 kcal</td><td>Balanced snack with healthy fat</td></tr>
+          <tr><td>S10</td><td><strong>Turkey Slices (100g) rolled with cream cheese</strong></td><td>30g</td><td>280 kcal</td><td>Zero prep. Buy from deli. Roll and eat.</td></tr>
+          <tr><td>S11</td><td><strong>Banana + Peanut Butter (2 tbsp) + Protein Shake</strong></td><td>32g</td><td>480 kcal</td><td>Pre-training power combo — 90 min before session</td></tr>
+          <tr><td>S12</td><td><strong>Overnight Oats (mini portion, 50g oats)</strong></td><td>18g</td><td>320 kcal</td><td>Prep with the breakfast batch. Two-for-one</td></tr>
+          <tr><td>S13</td><td><strong>Hard-boiled eggs × 2 + Whole milk (250ml)</strong></td><td>22g</td><td>270 kcal</td><td>Quick recovery snack after sprint session</td></tr>
+          <tr><td>S14</td><td><strong>Rice cakes × 4 + Chicken from prep box</strong></td><td>30g</td><td>300 kcal</td><td>Mid-afternoon carb + protein bridge</td></tr>
+          <tr><td>S15</td><td><strong>Greek Yogurt Protein Smoothie</strong> (200g yogurt + 200ml milk + banana + protein powder)</td><td>40g</td><td>500 kcal</td><td>Blended — drink when too hungry to chew</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== ACADEMY ==================== -->
+<div id="panel-academy" class="panel">
+  <div class="hero">
+    <div class="hero-eyebrow">The Big Goal</div>
+    <h2>Exeter Chiefs<br><span>Academy Pathway</span></h2>
+    <p>What scouts look for, what benchmarks you need to hit, and exactly what you must do to maximise your chances of an Exeter Chiefs U17 Academy trial.</p>
+  </div>
+  <div class="section-head"><div class="eyebrow">Scouting</div><h3>What Academy Scouts Look For</h3></div>
+  <div class="content-zone">
+    <div class="alert red"><span class="icon">🎯</span><div><strong>Reality Check:</strong> Exeter Chiefs academy is one of the most competitive in European rugby. Being physically excellent is necessary but not sufficient — you must also demonstrate rugby intelligence, coachability, and character that suggests you can handle professional development environments.</div></div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-header"><div class="card-icon red">⚡</div><h4>Physical Attributes (Weight 40%)</h4></div>
+        <p>Speed and power profile that shows professional potential. Academy coaches want to see physical gifts they can develop further. At 15, being 80kg+ with genuine pace makes you an outlier — use that.</p>
+        <p>A good frame that can handle the physical demands of Premiership rugby by age 18. Scouts project what you'll look like at 18–19, not just now.</p>
+      </div>
+      <div class="card">
+        <div class="card-header"><div class="card-icon gold">🧠</div><h4>Rugby Intelligence (Weight 30%)</h4></div>
+        <p>Decision-making under pressure. Do you choose the right option when two defenders close? Can you read defensive patterns? Academy rugby at U17 level is tactically demanding.</p>
+        <p>Positioning without the ball. Scouts watch players without the ball for 70% of the time. Your off-ball work matters as much as what you do with the ball.</p>
+      </div>
+    </div>
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-header"><div class="card-icon green">💪</div><h4>Technical Skills (Weight 20%)</h4></div>
+        <p>For outside centre/wing: passing both ways under pressure, clean handling in contact, effective first tackle, kicking from hand, accurate line entry in attack.</p>
+        <p>Ball security in contact — you can be the strongest player but if you're turning the ball over, scouts won't select you. Ball retention is critical.</p>
+      </div>
+      <div class="card">
+        <div class="card-header"><div class="card-icon blue">❤️</div><h4>Attitude & Character (Weight 10%)</h4></div>
+        <p>Coachability — do you listen, adapt, and implement feedback immediately? Coaches select athletes they can develop, not finished products. Show you're coachable.</p>
+        <p>Professionalism — punctuality, preparation, kit, attitude to training. Academy environments are professional. Arrive early, be organised.</p>
+      </div>
+    </div>
+
+    <div class="section-head" style="padding-left:0;margin-top:16px"><div class="eyebrow">Benchmarks</div><h3>Physical Benchmarks by Age</h3></div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Attribute</th><th>Age 15 (Now)</th><th>Age 16 Target</th><th>Age 17 Academy Standard</th></tr></thead>
+        <tbody>
+          <tr><td>Bodyweight</td><td>80–85kg</td><td>87–90kg</td><td>92–95kg</td></tr>
+          <tr><td>10m Sprint</td><td>&lt;1.75s</td><td>&lt;1.68s</td><td>&lt;1.60s</td></tr>
+          <tr><td>40m Sprint</td><td>&lt;5.0s</td><td>&lt;4.85s</td><td>&lt;4.70s</td></tr>
+          <tr><td>Bronco Test</td><td>&lt;4:45</td><td>&lt;4:30</td><td>&lt;4:15</td></tr>
+          <tr><td>Back Squat (1RM)</td><td>1.2× bodyweight</td><td>1.4× bodyweight</td><td>1.6× bodyweight</td></tr>
+          <tr><td>Bench Press (1RM)</td><td>1.0× bodyweight</td><td>1.1× bodyweight</td><td>1.25× bodyweight</td></tr>
+          <tr><td>Vertical Jump</td><td>50cm</td><td>56cm</td><td>62cm</td></tr>
+          <tr><td>Broad Jump</td><td>2.20m</td><td>2.40m</td><td>2.60m</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <div class="card-header"><div class="card-icon red">🏉</div><h4>Skill Benchmarks for Outside Centre/Wing</h4></div>
+      <div class="table-wrap" style="margin-bottom:0">
+        <table>
+          <thead><tr><th>Skill</th><th>Minimum Standard</th><th>Academy Standard</th></tr></thead>
+          <tbody>
+            <tr><td>Pass (left & right)</td><td>Accurate 15m each way</td><td>Accurate 20m+ under pressure each way</td></tr>
+            <tr><td>Ball handling</td><td>Clean catch at speed</td><td>One-handed takes, catches in contact</td></tr>
+            <tr><td>Kicking</td><td>Basic grubber + punt</td><td>Chip kick, cross-kick, accurate touch kick</td></tr>
+            <tr><td>Tackle</td><td>Complete most tackles</td><td>Dominant, consistent, legal low tackles</td></tr>
+            <tr><td>Stepping</td><td>One strong side</td><td>Both directions, at pace, under pressure</td></tr>
+            <tr><td>Line running</td><td>Standard straight lines</td><td>Curved, angle changes, timing blind-side runs</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card mt-16">
+      <div class="card-header"><div class="card-icon gold">📋</div><h4>Weekly Rugby Skill Work — Self-Coached</h4></div>
+      <p><strong>Saturday Field Session:</strong> Full session as detailed in the Rugby Field Session panel.</p>
+      <p><strong>Daily micro-skills (10 min):</strong> Ball handling — juggle, finger rolls, spin passes against wall. Watch professional rugby (Exeter Chiefs games) and analyse what 13s and wings do without the ball. Mental training counts.</p>
+      <p><strong>Watch and learn:</strong> Henry Slade, Ollie Devoto — both Exeter Chiefs centres. Study their line running, communication, defensive reads and kicking game. This is free coaching available 24/7 on YouTube.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-header"><div class="card-icon green">🎯</div><h4>Action Plan: How to Get Noticed</h4></div>
+      <ul class="checklist" id="academy-check">
+        <li onclick="toggleCheck(this)"><div class="check-box">✓</div><span>Dominate at Topsham RFC Colts — consistent standout performances every match</span></li>
+        <li onclick="toggleCheck(this)"><div class="check-box">✓</div><span>Excel for Exeter School 1st XV — school rugby is watched by regional scouts</span></li>
+        <li onclick="toggleCheck(this)"><div class="check-box">✓</div><span>Attend Devon County Rugby age-group trials (January–February 2026)</span></li>
+        <li onclick="toggleCheck(this)"><div class="check-box">✓</div><span>Contact Exeter Chiefs academy directly in January 2026 with highlight video</span></li>
+        <li onclick="toggleCheck(this)"><div class="check-box">✓</div><span>Build a match highlight reel — 3–5 minutes of your best moments in matches</span></li>
+        <li onclick="toggleCheck(this)"><div class="check-box">✓</div><span>Ask coaches at Topsham and Exeter School to contact Exeter Chiefs on your behalf</span></li>
+        <li onclick="toggleCheck(this)"><div class="check-box">✓</div><span>Attend any open Exeter Chiefs academy events or Community Rugby sessions</span></li>
+        <li onclick="toggleCheck(this)"><div class="check-box">✓</div><span>Perform at Devon County or South West regional tournaments where scouts attend</span></li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== TESTING ==================== -->
+<div id="panel-testing" class="panel">
+  <div class="hero">
+    <div class="hero-eyebrow">Measure Everything</div>
+    <h2>Testing &<br><span>Progress Tracking</span></h2>
+    <p>Test at the start, end of each 4-week phase, and at the end. Numbers don't lie. Your progress is your proof.</p>
+  </div>
+  <div class="section-head"><div class="eyebrow">Test Battery</div><h3>Monthly Testing Protocol</h3></div>
+  <div class="content-zone">
+    <div class="alert gold"><span class="icon">📊</span><div><strong>When to test:</strong> Week 1 (baseline), Week 4 (end Phase 1), Week 8 (end Phase 2), Week 12 (final assessment). Always test fresh — minimum 48 hours after last hard session. Test in the same conditions each time.</div></div>
+
+    <div class="card">
+      <div class="card-header"><div class="card-icon red">📝</div><h4>Testing Sheet — Fill In Your Results</h4></div>
+      <div class="table-wrap" style="margin-bottom:0">
+        <table>
+          <thead><tr><th>Test</th><th>Week 1</th><th>Week 4</th><th>Week 8</th><th>Week 12</th><th>Target</th></tr></thead>
+          <tbody>
+            <tr><td>Bodyweight</td><td>80kg</td><td>___</td><td>___</td><td>___</td><td>87kg</td></tr>
+            <tr><td>10m Sprint</td><td>___s</td><td>___s</td><td>___s</td><td>___s</td><td>&lt;1.70s</td></tr>
+            <tr><td>20m Sprint</td><td>___s</td><td>___s</td><td>___s</td><td>___s</td><td>&lt;2.90s</td></tr>
+            <tr><td>40m Sprint</td><td>___s</td><td>___s</td><td>___s</td><td>___s</td><td>&lt;4.90s</td></tr>
+            <tr><td>Bronco Test</td><td>___:___</td><td>___:___</td><td>___:___</td><td>___:___</td><td>&lt;4:30</td></tr>
+            <tr><td>Back Squat 3RM</td><td>___kg</td><td>___kg</td><td>___kg</td><td>___kg</td><td>+20kg</td></tr>
+            <tr><td>Bench Press 3RM</td><td>___kg</td><td>___kg</td><td>___kg</td><td>___kg</td><td>+15kg</td></tr>
+            <tr><td>Deadlift 3RM</td><td>___kg</td><td>___kg</td><td>___kg</td><td>___kg</td><td>+25kg</td></tr>
+            <tr><td>Vertical Jump</td><td>___cm</td><td>___cm</td><td>___cm</td><td>___cm</td><td>+6cm</td></tr>
+            <tr><td>Broad Jump</td><td>___m</td><td>___m</td><td>___m</td><td>___m</td><td>+20cm</td></tr>
+            <tr><td>Pull-Ups (max)</td><td>___</td><td>___</td><td>___</td><td>___</td><td>+5 reps</td></tr>
+            <tr><td>Waist (inches)</td><td>___"</td><td>___"</td><td>___"</td><td>___"</td><td>Maintain</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card mt-16">
+      <div class="card-header"><div class="card-icon green">📸</div><h4>Monthly Photo Tracking</h4></div>
+      <p>Take photos at the same time each month (morning, fasted): front, side, back. Same lighting, same location. This is your visual progress tracker. Physique changes are hard to notice day-to-day but obvious month-to-month.</p>
+      <p>Photos also serve a purpose for your academy highlight material — showing your physical development is part of the professional image you're building.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== TIMER ==================== -->
+<div id="panel-timer" class="panel">
+  <div class="hero">
+    <div class="hero-eyebrow">Rest Timer</div>
+    <h2>Gym Rest<br><span>Timer</span></h2>
+    <p>Keep rest periods disciplined. Too little rest = less strength. Too much = wasted session.</p>
+  </div>
+  <div class="section-head"><div class="eyebrow">Controls</div><h3>Countdown Timer</h3></div>
+  <div class="content-zone">
+    <div class="timer-widget">
+      <div class="timer-label">Rest Period</div>
+      <div class="timer-display" id="timer-display">03<span>:</span>00</div>
+      <div>
+        <button class="timer-btn" onclick="setTimer(60)">1 min</button>
+        <button class="timer-btn" onclick="setTimer(90)">90 sec</button>
+        <button class="timer-btn" onclick="setTimer(120)">2 min</button>
+        <button class="timer-btn" onclick="setTimer(180)">3 min</button>
+        <button class="timer-btn" onclick="setTimer(240)">4 min</button>
+      </div>
+      <div style="margin-top:12px">
+        <button class="timer-btn" onclick="startTimer()">▶ START</button>
+        <button class="timer-btn secondary" onclick="pauseTimer()">⏸ PAUSE</button>
+        <button class="timer-btn secondary" onclick="resetTimer()">↺ RESET</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header"><div class="card-icon gold">⏱</div><h4>Rest Period Guide</h4></div>
+      <div class="table-wrap" style="margin-bottom:0">
+        <table>
+          <thead><tr><th>Exercise Type</th><th>Rest Period</th><th>Why</th></tr></thead>
+          <tbody>
+            <tr><td>Heavy compound (squat, deadlift, bench)</td><td>3–4 min</td><td>Full ATP-PCr system recovery for max strength</td></tr>
+            <tr><td>Moderate strength work</td><td>2–3 min</td><td>Partial recovery — maintains strength while increasing metabolic stress</td></tr>
+            <tr><td>Hypertrophy work (8–15 reps)</td><td>90 sec – 2 min</td><td>Keeps metabolic stress high — drives muscle growth</td></tr>
+            <tr><td>Isolation (curls, lateral raises)</td><td>60–90 sec</td><td>These muscles recover fast</td></tr>
+            <tr><td>Plyometrics</td><td>2–3 min</td><td>Quality over quantity — never do plyo fatigued</td></tr>
+            <tr><td>Sprint work</td><td>3–5 min</td><td>Full CNS recovery between max effort sprints</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+</main>
+
+<script>
+// ---- NAVIGATION ----
+function showPanel(id) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  const panel = document.getElementById('panel-' + id);
+  if (panel) panel.classList.add('active');
+  const items = document.querySelectorAll('.nav-item');
+  items.forEach(item => {
+    if (item.getAttribute('onclick') && item.getAttribute('onclick').includes("'" + id + "'")) {
+      item.classList.add('active');
+    }
+  });
+  document.getElementById('main').scrollTop = 0;
+  if (window.innerWidth <= 900) {
+    document.getElementById('sidebar').classList.remove('open');
+  }
+}
+
+function toggleSidebar() {
+  document.getElementById('sidebar').classList.toggle('open');
+}
+
+// Close sidebar on outside click (mobile)
+document.addEventListener('click', function(e) {
+  const sidebar = document.getElementById('sidebar');
+  const hamburger = document.querySelector('.hamburger');
+  if (window.innerWidth <= 900 && sidebar.classList.contains('open')) {
+    if (!sidebar.contains(e.target) && !hamburger.contains(e.target)) {
+      sidebar.classList.remove('open');
+    }
+  }
+});
+
+// ---- CHECKLISTS ----
+function toggleCheck(el) {
+  el.classList.toggle('done');
+}
+
+// ---- COLLAPSIBLES ----
+function toggleCollapse(head) {
+  const content = head.nextElementSibling;
+  const arrow = head.querySelector('.collapsible-arrow');
+  if (content && content.classList.contains('collapsible-content')) {
+    content.classList.toggle('open');
+    arrow.style.transform = content.classList.contains('open') ? 'rotate(180deg)' : '';
+  }
+}
+
+// ---- TIMER ----
+let timerInterval = null;
+let timerSeconds = 180;
+let timerRunning = false;
+
+function updateDisplay() {
+  const m = Math.floor(timerSeconds / 60);
+  const s = timerSeconds % 60;
+  document.getElementById('timer-display').innerHTML =
+    String(m).padStart(2,'0') + '<span>:</span>' + String(s).padStart(2,'0');
+  if (timerSeconds <= 10 && timerSeconds > 0) {
+    document.getElementById('timer-display').style.color = 'var(--red)';
+  } else if (timerSeconds === 0) {
+    document.getElementById('timer-display').style.color = 'var(--green)';
+    // Beep simulation using title flash
+    let beepCount = 0;
+    const beep = setInterval(() => {
+      document.title = document.title === '⏰ TIME!' ? 'Exeter Chiefs Academy Pathway — Elite Development Programme 2025' : '⏰ TIME!';
+      if (++beepCount > 6) { clearInterval(beep); document.title = 'Exeter Chiefs Academy Pathway — Elite Development Programme 2025'; }
+    }, 300);
+  } else {
+    document.getElementById('timer-display').style.color = 'var(--white)';
+  }
+}
+
+function setTimer(secs) {
+  clearInterval(timerInterval);
+  timerRunning = false;
+  timerSeconds = secs;
+  updateDisplay();
+}
+
+function startTimer() {
+  if (timerRunning) return;
+  timerRunning = true;
+  timerInterval = setInterval(() => {
+    if (timerSeconds > 0) {
+      timerSeconds--;
+      updateDisplay();
+    } else {
+      clearInterval(timerInterval);
+      timerRunning = false;
+    }
+  }, 1000);
+}
+
+function pauseTimer() {
+  clearInterval(timerInterval);
+  timerRunning = false;
+}
+
+function resetTimer() {
+  clearInterval(timerInterval);
+  timerRunning = false;
+  timerSeconds = 180;
+  updateDisplay();
+}
+
+updateDisplay();
+</script>
+</body>
+</html>
